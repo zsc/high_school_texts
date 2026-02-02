@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 1 章　勒沙特列原理：平衡如何响应扰动</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <ul class="nav-list"><li class="active"><a href="chemistry_LeChatelier.html">第 1 章　勒沙特列原理：平衡如何响应扰动</a></li></ul>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="1">第 1 章　勒沙特列原理：平衡如何响应扰动</h1>
+<blockquote>
+<p><strong>勘误提示</strong>：在热力学中，常用的两个状态函数是 <strong>焓（Enthalpy，$\Delta H$）</strong> 与 <strong>熵（Entropy，$\Delta S$）</strong>。勒沙特列原理的深层理论基础确实涉及热力学（更准确地说，是 <strong>吉布斯自由能 $G$</strong>），但<strong>在判断化学平衡移动方向时，通常无需每次都分别计算熵和焓</strong>；多数情况下，利用 <strong>反应商 $Q$ 与平衡常数 $K$</strong> 就已足够。只有在讨论 <strong>温度改变对平衡常数的影响</strong> 时，焓与熵的角色才会凸显出来。</p>
+</blockquote>
+<hr />
+<h2 id="11">1.1 平衡的本质：动态平衡与自由能最小原理</h2>
+<h3 id="111">1.1.1 动态平衡的微观图像</h3>
+<p>化学平衡绝非静止状态，而是一种<strong>动态平衡</strong>。从宏观角度看，各组分的浓度或分压不再随时间变化；但从微观角度看，正反应和逆反应仍在持续进行，只是它们的<strong>速率相等</strong>：</p>
+<p>$$v_{\text{正}} = v_{\text{逆}}$$
+考虑一个简单的可逆反应：
+$$\ce{A &lt;=&gt; B}$$
+在平衡状态下，单位时间内由 A 转化为 B 的分子数，恰好等于由 B 转化为 A 的分子数。这种动态特性可以通过同位素示踪实验直接验证——将少量放射性标记的 A 引入已达平衡的系统，很快就会发现放射性出现在 B 中。</p>
+<h3 id="112">1.1.2 热力学基础：自由能最小原理</h3>
+<p>在恒温恒压条件下（实验室最常见的条件），体系自发演化的方向是使某个热力学势函数达到最小值。对于化学反应，这个判据由 <strong>吉布斯自由能（Gibbs Free Energy）$G$</strong> 提供。</p>
+<blockquote>
+<p><strong>✏️ 小练习 1.1</strong>：判断下列说法正误</p>
+<ol>
+<li>化学平衡时，正反应和逆反应都停止了。</li>
+<li>平衡态是体系中自由能达到最小值的状态。</li>
+</ol>
+<p><details markdown="1">
+<summary>答案</summary></p>
+<ol>
+<li>错误（动态平衡，反应仍在进行，只是速率相等）；2. 正确
+</details></li>
+</ol>
+</blockquote>
+<h4 id="_1">吉布斯自由能的定义</h4>
+<p>$$G = H - TS$$
+其中：</p>
+<ul>
+<li>$H$ 是焓（系统的热含量）</li>
+<li>$T$ 是绝对温度（单位：K）</li>
+<li>$S$ 是熵（系统的混乱度）</li>
+</ul>
+<h4 id="_2">自由能判据</h4>
+<p>在给定的 $T$ 和 $P$ 条件下：</p>
+<ul>
+<li><strong>平衡态对应 $G$ 的全局最小值</strong>（或等价地，反应的摩尔吉布斯自由能变 $\Delta_r G_m = 0$）</li>
+<li>当 $\Delta_r G_m &lt; 0$ 时，反应正向自发进行</li>
+<li>当 $\Delta_r G_m &gt; 0$ 时，反应逆向自发进行</li>
+</ul>
+<p><strong>勒沙特列原理的热力学本质</strong>：外界扰动改变了体系的自由能曲面形状，体系会沿着"最能抵消扰动影响、使自由能重新降低"的方向演化，直到达到新的自由能最小点。</p>
+<h3 id="113">1.1.3 自由能曲线与平衡位置</h3>
+<blockquote>
+<p><strong>❓ 思考问答</strong>：为什么化学平衡被称为"动态平衡"？如何用实验验证？</p>
+<p><details markdown="1">
+<summary>参考答案</summary>
+动态平衡是指宏观上各组分浓度不变，但微观上正逆反应持续进行且速率相等。可用同位素示踪实验验证：向平衡体系中加入少量放射性标记的反应物，会发现放射性逐渐出现在生成物中。
+</details></p>
+</blockquote>
+<p>设想反应 $\ce{A &lt;=&gt; B}$ 的自由能随反应进度 $\xi$ 变化的曲线：
+$$
+G(\xi) = n_A(\xi)\mu_A + n_B(\xi)\mu_B
+$$
+其中 $\mu_i$ 是组分 $i$ 的化学势。在恒温恒压下：
+$$
+\mu_i = \mu_i^\circ + RT\ln a_i
+$$
+$a_i$ 是活度（理想稀溶液中可用浓度代替）。平衡时满足：
+$$
+\left(\frac{\partial G}{\partial \xi}\right)_{T,P} = 0 \quad \text{且} \quad \left(\frac{\partial^2 G}{\partial \xi^2}\right)_{T,P} &gt; 0
+$$
+当外界条件改变时，这条曲线的形状发生变化，平衡位置（曲线最低点）随之移动——这就是勒沙特列原理的数学本质。</p>
+<hr />
+<h2 id="12">1.2 勒沙特列原理：从定性描述到定量计算</h2>
+<h3 id="121">1.2.1 定性表述</h3>
+<p><strong>勒沙特列原理（Le Chatelier's Principle）</strong>，1884 年由法国化学家亨利·勒沙特列（Henri Le Chatelier）提出，后经卡尔·费迪南德·布劳恩（Karl Ferdinand Braun）进一步完善：</p>
+<blockquote>
+<p>当处于平衡状态的体系受到外界条件（浓度、压强、温度等）扰动时，体系将自发地朝着<strong>部分抵消该扰动影响</strong>的方向移动，以建立新的平衡状态。</p>
+</blockquote>
+<h3 id="122-q-k">1.2.2 定量表述：Q-K 判据</h3>
+<p>对于一般的可逆反应：
+$$
+a\ce{A} + b\ce{B} \rightleftharpoons c\ce{C} + d\ce{D}
+$$
+定义两个关键量：</p>
+<h4 id="k">平衡常数 $K$</h4>
+<p>在指定温度下，当反应达到平衡时：
+$$
+K = \frac{a_\ce{C}^c \cdot a_\ce{D}^d}{a_\ce{A}^a \cdot a_\ce{B}^b}
+$$
+对于理想气体（用分压 $p_i$ 表示）或理想稀溶液（用浓度 $c_i$ 表示）：
+$$
+K_p = \frac{(p_\ce{C}/p^\circ)^c (p_\ce{D}/p^\circ)^d}{(p_\ce{A}/p^\circ)^a (p_\ce{B}/p^\circ)^b}
+$$</p>
+<p>$$
+K_c = \frac{[\ce{C}]^c [\ce{D}]^d}{[\ce{A}]^a [\ce{B}]^b}
+$$
+其中 $p^\circ = 1\ \text{bar}$ 是标准压强。</p>
+<p><strong>重要性质</strong>：$K$ 仅是温度的函数 $K(T)$，与浓度、压强无关（理想体系近似）。</p>
+<h4 id="q">反应商 $Q$</h4>
+<p>使用<strong>当前（非平衡）状态</strong>的组成按与 $K$ 相同形式计算：
+$$
+Q = \frac{a_\ce{C}^c \cdot a_\ce{D}^d}{a_\ce{A}^a \cdot a_\ce{B}^b}
+$$</p>
+<h4 id="q-k">Q-K 判据法则</h4>
+<p>| 条件 | 体系响应 | 反应方向 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">条件</th>
+<th style="text-align: center;">体系响应</th>
+<th style="text-align: center;">反应方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">$Q &lt; K$</td>
+<td style="text-align: center;">反应正向进行，使 $Q$ 增大</td>
+<td style="text-align: center;">$\rightarrow$</td>
+</tr>
+<tr>
+<td style="text-align: center;">$Q &gt; K$</td>
+<td style="text-align: center;">反应逆向进行，使 $Q$ 减小</td>
+<td style="text-align: center;">$\leftarrow$</td>
+</tr>
+<tr>
+<td style="text-align: center;">$Q = K$</td>
+<td style="text-align: center;">体系处于平衡状态</td>
+<td style="text-align: center;">$\rightleftharpoons$</td>
+</tr>
+</tbody>
+</table>
+<p>这一判据是分析所有平衡移动问题的<strong>最可靠工具</strong>。任何扰动的后果，都可理解为先把 $Q$ 推离 $K$，体系再通过反应把 $Q$ 拉回 $K$。</p>
+<blockquote>
+<p><strong>✏️ 小练习 1.2</strong>：Q-K判据应用
+对于反应 $\ce{N2(g) + 3H2(g) &lt;=&gt; 2NH3(g)}$，某时刻测得 $Q_p = 0.5$，$K_p = 1.2$（相同温度下）。</p>
+<ol>
+<li>反应将向哪个方向进行？</li>
+<li>随着反应进行，$Q_p$ 会如何变化？</li>
+</ol>
+<p><details markdown="1">
+<summary>答案</summary></p>
+<ol>
+<li>正向进行（$Q &lt; K$）；2. $Q_p$ 将增大，直至等于 $K_p$。
+</details></li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="13-delta_r-g-qk">1.3 $\Delta_r G$ 与 Q、K 的桥梁关系</h2>
+<h3 id="131">1.3.1 基本方程</h3>
+<p>在恒温条件下，反应的摩尔吉布斯自由能变与反应商之间存在重要关系：
+$$
+\boxed{\Delta_r G_m = \Delta_r G_m^\circ + RT\ln Q}
+$$
+由于 $\Delta_r G_m^\circ = -RT\ln K$，代入得：
+$$
+\boxed{\Delta_r G_m = RT\ln\left(\frac{Q}{K}\right)}
+$$</p>
+<h3 id="132">1.3.2 判据分析</h3>
+<blockquote>
+<p><strong>❓ 思考问答</strong>：从方程 $\Delta_r G_m = RT\ln(Q/K)$ 出发，解释为什么 $Q &lt; K$ 时反应正向自发进行。</p>
+<p><details markdown="1">
+<summary>参考答案</summary>
+当 $Q &lt; K$ 时，$Q/K &lt; 1$，$\ln(Q/K) &lt; 0$，因此 $\Delta_r G_m &lt; 0$。根据自由能判据，$\Delta_r G_m &lt; 0$ 时反应正向自发进行，直到 $Q = K$、$\Delta_r G_m = 0$ 达到平衡。
+</details></p>
+</blockquote>
+<p>对上述方程进行讨论：</p>
+<p><strong>当 $Q &lt; K$ 时</strong>：
+$$\ln(Q/K) &lt; 0 \Rightarrow \Delta_r G_m &lt; 0$$
+反应正向自发进行，直至 $Q = K$。</p>
+<p><strong>当 $Q &gt; K$ 时</strong>：
+$$\ln(Q/K) &gt; 0 \Rightarrow \Delta_r G_m &gt; 0$$
+反应逆向自发进行，直至 $Q = K$。</p>
+<p><strong>当 $Q = K$ 时</strong>：
+$$\ln(Q/K) = 0 \Rightarrow \Delta_r G_m = 0$$
+体系处于平衡状态。</p>
+<h3 id="133">1.3.3 反应进度与驱动力</h3>
+<p>定义<strong>反应推动力</strong>（Affinity）：
+$$
+\mathscr{A} = -\Delta_r G_m = RT\ln\left(\frac{K}{Q}\right)
+$$</p>
+<ul>
+<li>$\mathscr{A} &gt; 0$：正向推动力</li>
+<li>$\mathscr{A} &lt; 0$：逆向推动力</li>
+<li>$\mathscr{A} = 0$：无净推动力（平衡）</li>
+</ul>
+<p>推动力越大，体系偏离平衡越远，反应的自发趋势越强。</p>
+<hr />
+<h2 id="14">1.4 各类扰动的详细分析</h2>
+<h3 id="141">1.4.1 浓度（或分压）的改变</h3>
+<h4 id="_3">原理分析</h4>
+<p><strong>操作</strong>：改变某一反应物或生成物的浓度（或气体的分压）。</p>
+<p><strong>响应机制</strong>：</p>
+<p>假设在已达平衡的体系中，突然增加反应物 A 的浓度（从 $[\ce{A}]_\text{eq}$ 增加到 $[\ce{A}]'$）：
+$$
+Q' = \frac{[\ce{C}]^c [\ce{D}]^d}{[\ce{A}]'^a [\ce{B}]^b} &lt; \frac{[\ce{C}]^c [\ce{D}]^d}{[\ce{A}]_\text{eq}^a [\ce{B}]^b} = K
+$$
+由于 $Q' &lt; K$，反应将<strong>正向进行</strong>，消耗部分加入的 A 和 B，生成更多的 C 和 D，直到 $Q$ 重新等于 $K$。</p>
+<p><strong>重要结论</strong>：</p>
+<ul>
+<li><strong>增加反应物</strong> $\rightarrow$ $Q$ 减小 $\rightarrow$ 正向移动 $\rightarrow$ 部分消耗加入的反应物</li>
+<li><strong>增加生成物</strong> $\rightarrow$ $Q$ 增大 $\rightarrow$ 逆向移动 $\rightarrow$ 部分消耗加入的生成物</li>
+<li><strong>移除物质</strong>（如通过沉淀或气体逸出）$\rightarrow$ 等效于反向的"加入"</li>
+</ul>
+<h4 id="_4">定量示例</h4>
+<p>考虑乙酸与乙醇的酯化反应：
+$$
+\ce{CH3COOH + C2H5OH &lt;=&gt; CH3COOC2H5 + H2O}
+$$
+已知 $K_c = 4.0$（25°C）。设初始平衡时各物质浓度均为 $1.0\ \text{mol/L}$。</p>
+<p><strong>初始平衡</strong>：
+$$Q = \frac{1.0 \times 1.0}{1.0 \times 1.0} = 1.0 \neq K_c$$
+实际上需要重新计算真实平衡。设平衡时生成物浓度为 $x$：
+$$
+K_c = \frac{x^2}{(1-x)^2} = 4.0
+$$
+解得：
+$$
+\frac{x}{1-x} = 2 \Rightarrow x = \frac{2}{3}\ \text{mol/L}
+$$
+<strong>加入乙醇</strong>：若向平衡体系中额外加入 $0.5\ \text{mol/L}$ 的乙醇，新的瞬时状态：
+$$
+[\ce{CH3COOH}] = \frac{1}{3},\quad [\ce{C2H5OH}] = \frac{1}{3} + 0.5 = \frac{5}{6},\quad [\ce{酯}] = [\ce{H2O}] = \frac{2}{3}
+$$
+计算新的反应商：
+$$
+Q = \frac{\frac{2}{3} \times \frac{2}{3}}{\frac{1}{3} \times \frac{5}{6}} = \frac{\frac{4}{9}}{\frac{5}{18}} = \frac{8}{5} = 1.6 &lt; K_c = 4.0
+$$
+因此反应正向移动。设移动量为 $y$：
+$$
+K_c = \frac{(\frac{2}{3}+y)^2}{(\frac{1}{3}-y)(\frac{5}{6}-y)} = 4.0
+$$
+解此方程可得新的平衡点，验证平衡向生成酯的方向移动。</p>
+<blockquote>
+<p><strong>✏️ 小练习 1.3</strong>：浓度变化的影响
+对于已达平衡的反应 $\ce{Fe^{3+}(aq) + SCN^-(aq) &lt;=&gt; FeSCN^{2+}(aq)}$（血红色），</p>
+<ol>
+<li>向体系中加入少量 KSCN 固体，溶液颜色会如何变化？为什么？</li>
+<li>若加入少量 NaOH 溶液（与 Fe³⁺ 生成 Fe(OH)₃ 沉淀），平衡如何移动？</li>
+</ol>
+<p><details markdown="1">
+<summary>答案</summary></p>
+<ol>
+<li>颜色加深（加入 SCN⁻，平衡正向移动，生成更多 FeSCN²⁺）；2. 逆向移动（Fe³⁺ 被消耗，$Q &gt; K$）。
+</details></li>
+</ol>
+</blockquote>
+<h4 id="br2h2oh2so4">专题：溴水体系中的平衡移动——Br₂/H₂O/H₂SO₄ 体系</h4>
+<p>溴在水中存在一个重要的歧化平衡：
+$$
+\ce{Br2(aq) + H2O(l) &lt;=&gt; HBr(aq) + HBrO(aq)}
+$$
+或写成离子形式：
+$$
+\ce{Br2 + H2O &lt;=&gt; H+ + Br- + HBrO}
+$$
+<strong>平衡特征分析</strong>：</p>
+<ul>
+<li>该反应生成酸（HBr 和 HBrO），说明产物侧含有 H⁺</li>
+<li>根据勒沙特列原理，改变 H⁺ 浓度会显著影响平衡位置</li>
+</ul>
+<p><strong>加入 H₂SO₄（酸）的影响</strong>：</p>
+<p>当向溴水中加入稀硫酸时：</p>
+<ol>
+<li><strong>H⁺ 浓度增大</strong> → $Q$ 值增大（H⁺ 在产物侧）</li>
+<li><strong>$Q &gt; K$</strong> → 平衡<strong>逆向移动</strong></li>
+<li><strong>现象</strong>：溶液中 Br₂ 分子浓度增加，溶液的黄色/橙色<strong>加深</strong></li>
+</ol>
+<p><strong>加入碱（如 NaOH）的影响</strong>：</p>
+<p>若向溴水中加入 NaOH：</p>
+<ol>
+<li><strong>OH⁻ 中和 H⁺</strong> → $[\ce{H+}]$ 减小 → $Q$ 值减小</li>
+<li><strong>$Q &lt; K$</strong> → 平衡<strong>正向移动</strong></li>
+<li><strong>现象</strong>：Br₂ 不断被消耗，溶液颜色<strong>褪去</strong>（最终变为无色）</li>
+<li>若碱过量，HBrO 进一步被消耗，反应可趋于完全</li>
+</ol>
+<p><strong>定量关系</strong>：</p>
+<p>该反应的平衡常数表达式（简化）：
+$$
+K = \frac{[\ce{H+}][\ce{Br-}][\ce{HBrO}]}{[\ce{Br2}]}
+$$
+可见 $[\ce{H+}]$ 与 $[\ce{Br2}]$ 成反比关系——<strong>酸度越高，游离 Br₂ 浓度越高</strong>。</p>
+<blockquote>
+<p><strong>✏️ 小练习 1.3b</strong>：Br₂/H₂O/H₂SO₄ 体系分析</p>
+<p>对于平衡 $\ce{Br2 + H2O &lt;=&gt; H+ + Br- + HBrO}$，判断下列操作的影响：</p>
+<ol>
+<li>向溴水中加入少量稀 H₂SO₄，溶液颜色如何变化？解释原因。</li>
+<li>向溴水中加入 NaOH 溶液，会有什么现象？写出相关的离子方程式。</li>
+<li>为什么实验室保存溴水时，通常需要加入少量酸？</li>
+</ol>
+<p><details markdown="1">
+<summary>答案</summary></p>
+<ol>
+<li>
+<p><strong>溶液颜色加深（黄色加深）</strong>。加入 H₂SO₄ 使 $[\ce{H+}]$ 增大，$Q &gt; K$，平衡逆向移动，Br₂ 浓度增加。</p>
+</li>
+<li>
+<p><strong>溶液颜色逐渐褪去，最终变为无色</strong>。加入 NaOH 中和 H⁺，$[\ce{H+}]$ 减小，$Q &lt; K$，平衡正向移动，Br₂ 不断被消耗。
+   - 离子方程式：$\ce{Br2 + 2OH^- -&gt; Br^- + BrO^- + H2O}$
+   - 若冷稀碱：生成 Br⁻ 和 BrO⁻（次溴酸根）
+   - 若热浓碱：可能发生歧化生成 Br⁻ 和 BrO₃⁻（溴酸根）</p>
+</li>
+<li>
+<p><strong>抑制 Br₂ 的歧化</strong>。加入少量酸使 $[\ce{H+}]$ 增大，平衡逆向移动，减少 Br₂ 的消耗，延长溴水的保存时间。</p>
+</li>
+</ol>
+</details>
+</blockquote>
+<h4 id="_5">纯固体与纯液体的特殊性</h4>
+<p>若某物质以<strong>纯固体</strong>或<strong>纯液体</strong>形式存在（且有足量维持该相），其活度近似为 1：
+$$
+a_{\text{纯固/液}} \approx 1
+$$
+例如碳酸钙的分解：
+$$
+\ce{CaCO3(s) &lt;=&gt; CaO(s) + CO2(g)}
+$$
+平衡常数表达式：
+$$
+K_p = p_{\ce{CO2}} / p^\circ
+$$
+<strong>关键结论</strong>：增加或减少固体 $\ce{CaCO3}$ 或 $\ce{CaO}$ 的量（只要仍有固体存在），<strong>不改变平衡位置</strong>，因为它们的活度不出现在 $Q$ 和 $K$ 的表达式中。</p>
+<hr />
+<blockquote>
+<p><strong>❓ 思考问答</strong>：在 $\ce{CaCO3(s) &lt;=&gt; CaO(s) + CO2(g)}$ 平衡体系中，增加 CaCO₃ 的量会使平衡正向移动吗？为什么？</p>
+<p><details markdown="1">
+<summary>参考答案</summary>
+不会。纯固体的活度近似为 1，其量（只要仍有固体存在）不出现在 $Q$ 和 $K$ 表达式中，因此不改变平衡位置。
+</details></p>
+</blockquote>
+<h3 id="142">1.4.2 体积与压强的改变（气相反应）</h3>
+<h4 id="_6">压强效应的数学基础</h4>
+<p>对理想气体，分压与总压的关系：
+$$
+p_i = x_i P = \frac{n_i}{n_{\text{总}}} P
+$$
+对于反应：
+$$
+a\ce{A(g)} + b\ce{B(g)} \rightleftharpoons c\ce{C(g)} + d\ce{D(g)}
+$$
+反应商（用分压表示）：
+$$
+Q_p = \frac{(p_\ce{C}/p^\circ)^c (p_\ce{D}/p^\circ)^d}{(p_\ce{A}/p^\circ)^a (p_\ce{B}/p^\circ)^b}
+$$
+设总压为 $P$，各组分分压为 $p_i = x_i P$，代入得：
+$$
+Q_p = \frac{x_\ce{C}^c x_\ce{D}^d}{x_\ce{A}^a x_\ce{B}^b} \cdot \left(\frac{P}{p^\circ}\right)^{(c+d)-(a+b)} = Q_x \cdot \left(\frac{P}{p^\circ}\right)^{\Delta n_g}
+$$
+其中 $\Delta n_g = (c+d) - (a+b)$ 是气体摩尔数的变化。</p>
+<h4 id="_7">压缩效应（减小体积，增大压强）</h4>
+<p>当体系被压缩（$P$ 增大）时：</p>
+<ul>
+<li>若 $\Delta n_g &lt; 0$（气体摩尔数减少的方向）：$\left(\frac{P}{p^\circ}\right)^{\Delta n_g}$ 随 $P$ 增大而减小，使 $Q_p &lt; K_p$，平衡<strong>向气体摩尔数少的方向移动</strong></li>
+<li>若 $\Delta n_g &gt; 0$（气体摩尔数增加的方向）：$\left(\frac{P}{p^\circ}\right)^{\Delta n_g}$ 随 $P$ 增大而增大，使 $Q_p &gt; K_p$，平衡<strong>向气体摩尔数少的方向移动</strong></li>
+</ul>
+<p><strong>统一结论</strong>：无论 $\Delta n_g$ 的符号如何，<strong>压强增大总是使平衡向气体摩尔数较少的一侧移动</strong>，以部分抵消压强的增加。</p>
+<h4 id="_8">膨胀效应（增大体积，减小压强）</h4>
+<p>反之，当体系膨胀（$P$ 减小）时：</p>
+<p><strong>平衡向气体摩尔数较多的一侧移动</strong>，以部分抵消压强的降低。</p>
+<h4 id="delta-n_g-0">特殊情况：$\Delta n_g = 0$</h4>
+<p>当反应前后气体摩尔数相等时：
+$$
+Q_p = Q_x \cdot \left(\frac{P}{p^\circ}\right)^0 = Q_x
+$$
+改变总压对 $Q_p$ 无影响，<strong>平衡位置不随压强改变</strong>（理想气体近似）。</p>
+<blockquote>
+<p><strong>✏️ 小练习 1.4</strong>：压强影响分析
+对于下列气相反应，压缩体积（增大压强）时平衡如何移动？</p>
+<ol>
+<li>$\ce{2SO2(g) + O2(g) &lt;=&gt; 2SO3(g)}$</li>
+<li>$\ce{H2(g) + I2(g) &lt;=&gt; 2HI(g)}$</li>
+<li>$\ce{N2O4(g) &lt;=&gt; 2NO2(g)}$</li>
+</ol>
+<p><details markdown="1">
+<summary>答案</summary></p>
+<ol>
+<li>正向移动（$\Delta n_g = -1 &lt; 0$）；2. 不移动（$\Delta n_g = 0$）；3. 逆向移动（$\Delta n_g = 1 &gt; 0$，平衡向气体摩尔数少的方向移动）。
+</details></li>
+</ol>
+</blockquote>
+<h4 id="_9">典型示例：合成氨反应</h4>
+<p>$$
+\ce{N2(g) + 3H2(g) &lt;=&gt; 2NH3(g)}
+$$
+计算得：
+$$
+\Delta n_g = 2 - (1+3) = -2 &lt; 0
+$$
+<strong>压强效应</strong>：</p>
+<ul>
+<li>压缩（$P \uparrow$）：$Q_p = Q_x \cdot (P/p^\circ)^{-2}$，分母增大使 $Q_p$ 减小</li>
+<li>$Q_p &lt; K_p$，反应正向移动（向生成 $\ce{NH3}$ 的方向）</li>
+<li>每生成 2 mol $\ce{NH3}$，消耗 4 mol 气体，气体摩尔数减少，部分抵消压强增加</li>
+</ul>
+<p><strong>定量分析</strong>：</p>
+<p>设初始平衡时总压为 $P_0$，各组分分压为 $p_{\ce{N2}}^{(0)}$，$p_{\ce{H2}}^{(0)}$，$p_{\ce{NH3}}^{(0)}$。</p>
+<p>突然将压强增至 $P_1 = 2P_0$（体积减半），瞬时各分压变为：
+$$
+p_i^{(\text{瞬时})} = 2p_i^{(0)}
+$$
+新的反应商：
+$$
+Q_p = \frac{(2p_{\ce{NH3}}^{(0)})^2}{(2p_{\ce{N2}}^{(0)})(2p_{\ce{H2}}^{(0)})^3} = \frac{4(p_{\ce{NH3}}^{(0)})^2}{16 \cdot p_{\ce{N2}}^{(0)}(p_{\ce{H2}}^{(0)})^3} = \frac{1}{4} K_p &lt; K_p
+$$
+因此反应正向移动，消耗部分 $\ce{N2}$ 和 $\ce{H2}$，生成更多 $\ce{NH3}$，使气体摩尔数减少，部分抵消压强增加。</p>
+<hr />
+<h3 id="143-k">1.4.3 温度改变——唯一改变 $K$ 的常见因素</h3>
+<p>温度改变是<strong>唯一</strong>能改变平衡常数 $K$ 的常见外界条件。这是理解温度效应的关键。</p>
+<h4 id="_10">定性规律</h4>
+<p>基于反应的热效应：</p>
+<p>| 温度变化 | 放热反应（$\Delta H &lt; 0$） | 吸热反应（$\Delta H &gt; 0$） |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">温度变化</th>
+<th style="text-align: center;">放热反应（$\Delta H &lt; 0$）</th>
+<th style="text-align: center;">吸热反应（$\Delta H &gt; 0$）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">升温（$T \uparrow$）</td>
+<td style="text-align: center;">平衡逆向移动（向反应物）</td>
+<td style="text-align: center;">平衡正向移动（向生成物）</td>
+</tr>
+<tr>
+<td style="text-align: center;">降温（$T \downarrow$）</td>
+<td style="text-align: center;">平衡正向移动（向生成物）</td>
+<td style="text-align: center;">平衡逆向移动（向反应物）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>记忆法</strong>：把"热"视为一种特殊的反应物或生成物</p>
+<ul>
+<li>放热反应：$\ce{A + B &lt;=&gt; C + D + \text{热}}$（热在生成物侧）</li>
+<li>吸热反应：$\ce{A + B + \text{热} &lt;=&gt; C + D}$（热在反应物侧）</li>
+<li>升温 = "加入热"，降温 = "移走热"</li>
+</ul>
+<h4 id="vant-hoff-equation">范特霍夫方程（van't Hoff Equation）</h4>
+<p>温度对平衡常数影响的定量关系由<strong>范特霍夫方程</strong>描述：</p>
+<h5 id="_11">微分形式</h5>
+<p>$$
+\boxed{\frac{d\ln K}{dT} = \frac{\Delta_r H_m^\circ}{RT^2}}
+$$</p>
+<h5 id="_12">积分形式（常用近似）</h5>
+<p>假设在温度范围不大时，$\Delta_r H_m^\circ$ 近似为常数：
+$$
+\ln\frac{K_2}{K_1} = -\frac{\Delta_r H_m^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right) = \frac{\Delta_r H_m^\circ}{R}\left(\frac{T_2 - T_1}{T_1 T_2}\right)
+$$</p>
+<h5 id="_13">物理意义分析</h5>
+<ul>
+<li><strong>吸热反应</strong>（$\Delta_r H_m^\circ &gt; 0$）：$\frac{d\ln K}{dT} &gt; 0$，升温使 $K$ 增大</li>
+<li>
+<p>高温更有利于生成物形成</p>
+</li>
+<li>
+<p><strong>放热反应</strong>（$\Delta_r H_m^\circ &lt; 0$）：$\frac{d\ln K}{dT} &lt; 0$，升温使 $K$ 减小</p>
+</li>
+<li>高温更有利于反应物稳定</li>
+</ul>
+<h4 id="_14">热力学推导</h4>
+<p>从吉布斯-亥姆霍兹方程出发：
+$$
+\frac{d(G/T)}{dT} = -\frac{H}{T^2}
+$$
+对于标准反应：
+$$
+\frac{d(\Delta_r G_m^\circ/T)}{dT} = -\frac{\Delta_r H_m^\circ}{T^2}
+$$
+由于 $\Delta_r G_m^\circ = -RT\ln K$：
+$$
+\frac{d(-R\ln K)}{dT} = -\frac{\Delta_r H_m^\circ}{T^2}
+$$
+整理即得范特霍夫方程。</p>
+<blockquote>
+<p><strong>❓ 思考问答</strong>：工业合成氨采用高温（450-500°C），但已知该反应是放热反应，升温不利于平衡转化率。为什么还要选择高温？</p>
+<p><details markdown="1">
+<summary>参考答案</summary>
+高温虽不利于平衡（使 $K$ 减小），但能显著提高反应速率，且铁催化剂在此温度范围内活性最高。工业条件需综合考虑热力学（平衡转化率）和动力学（反应速率）因素。
+</details></p>
+</blockquote>
+<h4 id="_15">实例：合成氨的温度效应</h4>
+<p>合成氨反应：
+$$
+\ce{N2(g) + 3H2(g) &lt;=&gt; 2NH3(g)} \quad \Delta_r H_m^\circ = -92.4\ \text{kJ/mol}
+$$
+这是<strong>放热反应</strong>。</p>
+<p><strong>数据</strong>：</p>
+<ul>
+<li>$T_1 = 298\ \text{K}$ 时，$K_{p,1} \approx 6.0 \times 10^5$</li>
+<li>计算 $T_2 = 500\ \text{K}$ 时的 $K_{p,2}$</li>
+</ul>
+<p>应用范特霍夫方程：
+$$
+\ln\frac{K_{p,2}}{K_{p,1}} = \frac{-92400}{8.314}\left(\frac{500 - 298}{298 \times 500}\right) = \frac{-92400 \times 202}{8.314 \times 149000} \approx -15.0
+$$</p>
+<p>$$
+K_{p,2} \approx K_{p,1} \times e^{-15} \approx 6.0 \times 10^5 \times 3.0 \times 10^{-7} \approx 0.18
+$$
+可见升温使平衡常数急剧减小，不利于氨的合成。工业上采用约 450-500°C 是综合考虑了平衡转化率与反应速率的折中选择（高温虽不利于平衡，但可加快反应速率，配合铁催化剂使用）。</p>
+<blockquote>
+<p><strong>✏️ 小练习 1.5</strong>：温度对平衡常数的影响
+反应 $\ce{N2(g) + O2(g) &lt;=&gt; 2NO(g)}$ 的 $\Delta_r H_m^\circ = +180.5\ \text{kJ/mol}$。</p>
+<ol>
+<li>该反应是吸热还是放热？</li>
+<li>升高温度，$K$ 值会如何变化？</li>
+<li>用电弧法（高温）制备 NO，从热力学角度看是否合理？</li>
+</ol>
+<p><details markdown="1">
+<summary>答案</summary></p>
+<ol>
+<li>吸热反应；2. $K$ 增大（范特霍夫方程，$\Delta H &gt; 0$ 时升温使 $K$ 增大）；3. 合理，高温有利于 NO 生成。
+</details></li>
+</ol>
+</blockquote>
+<hr />
+<h3 id="144">1.4.4 惰性气体的影响——关键在于"定容"还是"定压"</h3>
+<p>向平衡体系中加入惰性气体（不参与反应的气体）的效果，取决于加入的条件：</p>
+<h4 id="_16">定容条件（体积固定）</h4>
+<p>在固定体积的容器中加入惰性气体：</p>
+<ul>
+<li>总压增大，但各组分的分压 $p_i = n_iRT/V$ <strong>保持不变</strong>（因为 $n_i$ 和 $V$ 不变）</li>
+<li>反应商 $Q$ <strong>不变</strong></li>
+<li><strong>结论</strong>：平衡不移动（理想气体近似）</li>
+</ul>
+<h4 id="_17">定压条件（压强固定）</h4>
+<p>在固定总压下加入惰性气体：</p>
+<ul>
+<li>为维持总压，体系体积必须增大</li>
+<li>各组分分压 $p_i = x_i P$ 下降（摩尔分数 $x_i$ 减小）</li>
+<li>反应商 $Q$ 改变，平衡可能移动</li>
+</ul>
+<p><strong>移动方向判断</strong>：</p>
+<p>这等价于"稀释"或"膨胀"效应。设原总压为 $P$，加入惰性气体后各反应组分分压变为 $p_i' = p_i \cdot \frac{n_{\text{反应}}}{n_{\text{总}}}$（摩尔分数减小）。</p>
+<p>对于反应 $a\ce{A} + b\ce{B} \rightleftharpoons c\ce{C} + d\ce{D}$：
+$$
+Q' = Q \cdot \left(\frac{n_{\text{反应}}}{n_{\text{总}}}\right)^{\Delta n_g}
+$$</p>
+<ul>
+<li>若 $\Delta n_g &gt; 0$（气体摩尔数增加）：$Q' &lt; Q$，若原 $Q = K$，则现在 $Q' &lt; K$，平衡向<strong>正向</strong>（气体摩尔数多的一侧）移动</li>
+<li>若 $\Delta n_g &lt; 0$（气体摩尔数减少）：$Q' &gt; Q$，平衡向<strong>逆向</strong>移动</li>
+<li>若 $\Delta n_g = 0$：$Q' = Q$，平衡不移动</li>
+</ul>
+<p><strong>总结表</strong>：</p>
+<p>| 条件 | $\Delta n_g &gt; 0$ | $\Delta n_g &lt; 0$ | $\Delta n_g = 0$ |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">条件</th>
+<th style="text-align: center;">$\Delta n_g &gt; 0$</th>
+<th style="text-align: center;">$\Delta n_g &lt; 0$</th>
+<th style="text-align: center;">$\Delta n_g = 0$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">定容加惰性气体</td>
+<td style="text-align: center;">不移动</td>
+<td style="text-align: center;">不移动</td>
+<td style="text-align: center;">不移动</td>
+</tr>
+<tr>
+<td style="text-align: center;">定压加惰性气体</td>
+<td style="text-align: center;">向正向移动</td>
+<td style="text-align: center;">向逆向移动</td>
+<td style="text-align: center;">不移动</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>❓ 思考问答</strong>：恒温恒容下，向合成氨平衡体系中加入氩气（惰性气体），总压增大，平衡会移动吗？为什么？</p>
+<p><details markdown="1">
+<summary>参考答案</summary>
+平衡不移动。定容条件下，各组分分压 $p_i = n_iRT/V$ 不变（$n_i$ 和 $V$ 不变），因此 $Q$ 不变，平衡不移动。虽然总压增大，但这是惰性气体贡献的，各反应组分的分压未变。
+</details></p>
+</blockquote>
+<hr />
+<h3 id="145">1.4.5 催化剂的影响——只改变速率，不改变平衡</h3>
+<p>催化剂通过提供替代反应路径，<strong>同等程度地降低正、逆反应的活化能</strong>：
+$$
+E_{a,\text{正}}' = E_{a,\text{正}} - \Delta E_a
+$$</p>
+<p>$$
+E_{a,\text{逆}}' = E_{a,\text{逆}} - \Delta E_a
+$$
+<strong>效果</strong>：</p>
+<ul>
+<li>正、逆反应速率常数同比例增大</li>
+<li>反应更快达到平衡</li>
+<li>平衡常数 $K = k_\text{正}/k_\text{逆}$ <strong>不变</strong></li>
+<li>平衡组成<strong>不变</strong></li>
+</ul>
+<p><strong>热力学角度</strong>：催化剂不改变反应物和生成物的热力学状态函数（$\Delta_r G_m^\circ$、$\Delta_r H_m^\circ$、$\Delta_r S_m^\circ$ 均不变），因此不改变平衡位置。</p>
+<hr />
+<h2 id="15">1.5 焓与熵在平衡中的角色</h2>
+<h3 id="151">1.5.1 标准自由能与平衡常数的关系</h3>
+<p>$$\Delta_r G_m^\circ = -RT\ln K$$
+同时：
+$$\Delta_r G_m^\circ = \Delta_r H_m^\circ - T\Delta_r S_m^\circ$$
+联立得：
+$$
+\boxed{-RT\ln K = \Delta_r H_m^\circ - T\Delta_r S_m^\circ}
+$$
+或：
+$$
+\ln K = -\frac{\Delta_r H_m^\circ}{RT} + \frac{\Delta_r S_m^\circ}{R}
+$$</p>
+<blockquote>
+<p><strong>✏️ 小练习 1.6</strong>：催化剂的作用
+判断正误：催化剂能提高平衡转化率，所以工业上广泛使用催化剂。</p>
+<p><details markdown="1">
+<summary>答案</summary>
+错误。催化剂只能加快反应速率，同等程度降低正逆反应的活化能，不改变平衡常数和平衡转化率。工业上使用催化剂是为了缩短达到平衡的时间。
+</details></p>
+</blockquote>
+<h3 id="152">1.5.2 焓与熵的相对贡献</h3>
+<p>平衡位置由焓变和熵变<strong>共同决定</strong>：</p>
+<h4 id="delta_r-h_mcirc-gg-tdelta_r-s_mcirc">焓驱动的反应（$|\Delta_r H_m^\circ| \gg |T\Delta_r S_m^\circ|$）</h4>
+<ul>
+<li>放热反应（$\Delta_r H_m^\circ &lt; 0$）：有利于 $K &gt; 1$</li>
+<li>吸热反应（$\Delta_r H_m^\circ &gt; 0$）：不利于 $K &gt; 1$</li>
+</ul>
+<h4 id="tdelta_r-s_mcirc-gg-delta_r-h_mcirc">熵驱动的反应（$|T\Delta_r S_m^\circ| \gg |\Delta_r H_m^\circ|$）</h4>
+<ul>
+<li>熵增反应（$\Delta_r S_m^\circ &gt; 0$）：有利于 $K &gt; 1$</li>
+<li>熵减反应（$\Delta_r S_m^\circ &lt; 0$）：不利于 $K &gt; 1$</li>
+</ul>
+<h4 id="_18">典型情况分析</h4>
+<p>| $\Delta H$ | $\Delta S$ | 低温行为 | 高温行为 | 实例 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">$\Delta H$</th>
+<th style="text-align: center;">$\Delta S$</th>
+<th style="text-align: center;">低温行为</th>
+<th style="text-align: center;">高温行为</th>
+<th style="text-align: left;">实例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">$&lt; 0$</td>
+<td style="text-align: center;">$&gt; 0$</td>
+<td style="text-align: center;">$K \gg 1$</td>
+<td style="text-align: center;">$K \gg 1$</td>
+<td style="text-align: left;">大多数自发反应</td>
+</tr>
+<tr>
+<td style="text-align: center;">$&lt; 0$</td>
+<td style="text-align: center;">$&lt; 0$</td>
+<td style="text-align: center;">$K &gt; 1$</td>
+<td style="text-align: center;">$K &lt; 1$（可能）</td>
+<td style="text-align: left;">放热但有序化反应</td>
+</tr>
+<tr>
+<td style="text-align: center;">$&gt; 0$</td>
+<td style="text-align: center;">$&gt; 0$</td>
+<td style="text-align: center;">$K &lt; 1$（可能）</td>
+<td style="text-align: center;">$K &gt; 1$</td>
+<td style="text-align: left;">吸热但混乱化反应</td>
+</tr>
+<tr>
+<td style="text-align: center;">$&gt; 0$</td>
+<td style="text-align: center;">$&lt; 0$</td>
+<td style="text-align: center;">$K \ll 1$</td>
+<td style="text-align: center;">$K \ll 1$</td>
+<td style="text-align: left;">非自发反应</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>❓ 思考问答</strong>：对于 $\Delta_r H_m^\circ &lt; 0$ 且 $\Delta_r S_m^\circ &lt; 0$ 的反应，低温下能否自发进行？高温下呢？为什么？</p>
+<p><details markdown="1">
+<summary>参考答案</summary>
+低温下可能自发（$\Delta_r G_m^\circ = \Delta_r H_m^\circ - T\Delta_r S_m^\circ$，$T$ 小时焓变占主导，$\Delta_r G_m^\circ &lt; 0$）；高温下可能非自发（$T$ 大时 $-T\Delta_r S_m^\circ$ 变为正值且可能超过 $\Delta_r H_m^\circ$ 的负值）。
+</details></p>
+</blockquote>
+<h3 id="153-delta-h-delta-s">1.5.3 何时需要计算 $\Delta H$ 和 $\Delta S$？</h3>
+<p><strong>必须考虑的情况</strong>：</p>
+<ol>
+<li><strong>计算特定温度下的 $K$</strong></li>
+<li><strong>确定反应的温度转折</strong>（$\Delta_r G_m^\circ = 0$，即 $K = 1$ 的温度）</li>
+<li><strong>分析温度对平衡的影响</strong>（范特霍夫方程）</li>
+</ol>
+<p><strong>可省略的情况</strong>：</p>
+<ul>
+<li>恒温下浓度、压强扰动对平衡的影响——直接用 $Q$ 与 $K$ 比较即可</li>
+</ul>
+<blockquote>
+<p><strong>✏️ 小练习 1.7</strong>：焓熵综合分析
+已知某反应 $\Delta_r H_m^\circ = -120\ \text{kJ/mol}$，$\Delta_r S_m^\circ = -150\ \text{J/(mol·K)}$。</p>
+<ol>
+<li>计算 298 K 时的 $\Delta_r G_m^\circ$ 和 $K$。</li>
+<li>该反应在什么温度以上变得非自发？</li>
+</ol>
+<p><details markdown="1">
+<summary>答案</summary></p>
+<ol>
+<li>$\Delta_r G_m^\circ = -120 - 298 \times (-0.150) = -75.3\ \text{kJ/mol}$；$K = \exp(75300/(8.314 \times 298)) \approx 7.8 \times 10^{12}$。2. $T &gt; \Delta_r H_m^\circ / \Delta_r S_m^\circ = 800\ \text{K}$ 时非自发。
+</details></li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="16">1.6 常见误解与易错点</h2>
+<h3 id="1_1">误解 1："体系会完全抵消扰动"</h3>
+<p><strong>错误观点</strong>：认为勒沙特列原理意味着体系会完全消除扰动的影响，回到原来的状态。</p>
+<p><strong>正确理解</strong>：体系<strong>只能部分抵消</strong>扰动，最终达到一个<strong>新的平衡状态</strong>，而非恢复原状。</p>
+<p><strong>实例</strong>：向平衡体系中加入反应物 A，平衡正向移动消耗部分 A，但最终 A 的平衡浓度仍高于原平衡值。</p>
+<h3 id="2">误解 2："加热 = 加入反应物"是万能公式</h3>
+<p><strong>错误观点</strong>：把"热"当作反应物/生成物的记忆法用于所有类型的扰动。</p>
+<p><strong>正确理解</strong>：这只适用于<strong>温度扰动</strong>的定性判断。对于浓度、压强变化，应该使用 $Q$-$K$ 判据。</p>
+<h3 id="3">误解 3：催化剂同等程度影响正逆反应 = 不改变速率比</h3>
+<p><strong>澄清</strong>：催化剂确实同等程度改变正、逆反应速率（使两者都加快），但这是通过<strong>降低活化能</strong>实现的，不改变平衡常数 $K = k_\text{正}/k_\text{逆}$。</p>
+<h3 id="4">误解 4：固体/液体不出现在平衡表达式中 = 它们不影响反应速率</h3>
+<p><strong>澄清</strong>：固体/液体的活度不出现在 $K$ 和 $Q$ 表达式中（因为它们活度近似为 1），但它们的存在对反应速率可能有重要影响（如接触面积）。在平衡计算中，只要它们存在（活度为 1），量的多少不影响平衡位置。</p>
+<h3 id="5">误解 5：高压总是有利于气体分子数减少的反应</h3>
+<p><strong>澄清</strong>：这仅适用于通过<strong>压缩体积</strong>来增加压强的情况。如果是通过<strong>加入惰性气体（定容）</strong>来增加总压，各组分分压不变，平衡不移动。</p>
+<blockquote>
+<p><strong>✏️ 小练习 1.8</strong>：纠错题
+小明认为："向平衡体系中加入反应物，平衡正向移动，因此反应物的转化率一定提高。"
+这个说法正确吗？请说明理由。</p>
+<p><details markdown="1">
+<summary>参考答案</summary>
+不正确。加入反应物确实使平衡正向移动，但根据勒沙特列原理，体系只能<strong>部分抵消</strong>扰动。最终反应物的平衡浓度仍高于原平衡值，其转化率实际上<strong>降低</strong>了（另一种反应物的转化率提高）。
+</details></p>
+</blockquote>
+<hr />
+<h2 id="17">1.7 综合示例深度分析</h2>
+<h3 id="1_2">示例 1：哈柏法合成氨的优化</h3>
+<p>反应：
+$$
+\ce{N2(g) + 3H2(g) &lt;=&gt; 2NH3(g)} \quad \Delta_r H_m^\circ = -92.4\ \text{kJ/mol}
+$$
+<strong>热力学特征</strong>：</p>
+<ul>
+<li>放热反应（$\Delta_r H_m^\circ &lt; 0$）</li>
+<li>气体摩尔数减少（$\Delta n_g = -2$）</li>
+<li>熵减反应（气体分子有序化）</li>
+</ul>
+<p><strong>工业条件选择</strong>：</p>
+<p>| 因素 | 热力学有利条件 | 动力学有利条件 | 工业折中选择 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">因素</th>
+<th style="text-align: center;">热力学有利条件</th>
+<th style="text-align: center;">动力学有利条件</th>
+<th style="text-align: center;">工业折中选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">温度</td>
+<td style="text-align: center;">低温（$T \downarrow$，$K \uparrow$）</td>
+<td style="text-align: center;">高温（速率 $\uparrow$）</td>
+<td style="text-align: center;">450-500°C</td>
+</tr>
+<tr>
+<td style="text-align: center;">压强</td>
+<td style="text-align: center;">高压（$P \uparrow$，向产物）</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">150-300 atm</td>
+</tr>
+<tr>
+<td style="text-align: center;">催化剂</td>
+<td style="text-align: center;">不影响平衡</td>
+<td style="text-align: center;">加快达到平衡</td>
+<td style="text-align: center;">铁基催化剂</td>
+</tr>
+<tr>
+<td style="text-align: center;">原料比</td>
+<td style="text-align: center;">$n_{\ce{N2}}:n_{\ce{H2}} = 1:3$</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">适当过量 $\ce{N2}$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分析</strong>：</p>
+<ol>
+<li><strong>温度</strong>：低温有利于平衡（$K$ 大），但速率太慢；高温速率快但平衡转化率低。折中选择约 500°C。</li>
+<li><strong>压强</strong>：高压既有利于平衡（向气体摩尔数少的方向），又能提高速率（浓度增加），因此尽量采用高压（受设备限制）。</li>
+<li><strong>移除产物</strong>：及时液化分离 $\ce{NH3}$，使平衡持续正向移动。</li>
+</ol>
+<h3 id="2_1">示例 2：碳酸钙的分解与二氧化碳的压强</h3>
+<p>反应：
+$$
+\ce{CaCO3(s) &lt;=&gt; CaO(s) + CO2(g)}
+$$
+<strong>平衡常数</strong>：
+$$
+K_p = p_{\ce{CO2}} / p^\circ
+$$
+在特定温度下，$\ce{CO2}$ 的平衡分压是固定值，称为该温度下 $\ce{CaCO3}$ 的<strong>分解压</strong>。</p>
+<p><strong>温度与分解压的关系</strong>（范特霍夫方程）：</p>
+<p>该反应为吸热反应（$\Delta_r H_m^\circ &gt; 0$），升温使 $K_p$ 增大，即分解压增大。</p>
+<p><strong>实际意义</strong>：</p>
+<ul>
+<li>若环境中 $p_{\ce{CO2}}$ 低于分解压：$Q &lt; K$，反应正向进行，$\ce{CaCO3}$ 分解</li>
+<li>若环境中 $p_{\ce{CO2}}$ 高于分解压：$Q &gt; K$，反应逆向进行，$\ce{CaO}$ 与 $\ce{CO2}$ 化合生成 $\ce{CaCO3}$</li>
+<li>石灰窑操作中，通过控制温度和通风（移走 $\ce{CO2}$），可使反应持续正向进行</li>
+</ul>
+<blockquote>
+<p><strong>❓ 思考问答</strong>：人体在高原低氧环境下，为什么需要增加血红蛋白浓度来适应？</p>
+<p><details markdown="1">
+<summary>参考答案</summary>
+高原氧分压低，根据勒沙特列原理，$\ce{Hb + O2 &lt;=&gt; HbO2}$ 平衡逆向移动，血红蛋白的氧饱和度下降。增加血红蛋白浓度可提高血液的携氧能力，补偿低氧环境的影响。
+</details></p>
+</blockquote>
+<h3 id="3_1">示例 3：血红蛋白氧合平衡的生理意义</h3>
+<p>反应（简化）：
+$$
+\ce{Hb + O2 &lt;=&gt; HbO2}
+$$
+<strong>高原适应</strong>：</p>
+<ul>
+<li>高原地区氧分压低</li>
+<li>平衡逆向移动，释放氧减少</li>
+<li>人体通过增加血红蛋白浓度来补偿</li>
+</ul>
+<p><strong>运动后肌肉</strong>：</p>
+<ul>
+<li>运动时肌肉产生大量 $\ce{CO2}$，溶于血形成碳酸使 pH 降低</li>
+<li>波尔效应：$\ce{H+}$ 与血红蛋白结合，降低其对 $\ce{O2}$ 的亲和力</li>
+<li>促进 $\ce{HbO2}$ 释放 $\ce{O2}$ 供肌肉使用</li>
+</ul>
+<p>这是勒沙特列原理在生物体系中的经典应用。</p>
+<blockquote>
+<p><strong>✏️ 小练习 1.9</strong>：综合应用
+工业上用哈柏法合成氨时，为什么要：</p>
+<ol>
+<li>采用高压（150-300 atm）？</li>
+<li>及时分离出产物 NH₃？</li>
+<li>采用适当过量的 N₂（而非严格的 1:3）？</li>
+</ol>
+<p><details markdown="1">
+<summary>参考答案</summary></p>
+<ol>
+<li>反应 $\Delta n_g = -2$，高压使平衡向生成 NH₃ 方向移动；2. 移除产物使 $Q &lt; K$，平衡持续正向移动，提高原料转化率；3. N₂ 价格相对低廉，过量可提高较贵的 H₂ 的转化率。
+</details></li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="18">1.8 速查表与解题策略</h2>
+<h3 id="181">1.8.1 各类扰动的效应速查表</h3>
+<p>| 扰动类型 | 直接影响 | 对 $K$ 的影响 | 平衡移动方向 | 最可靠判断方法 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">扰动类型</th>
+<th style="text-align: center;">直接影响</th>
+<th style="text-align: center;">对 $K$ 的影响</th>
+<th style="text-align: center;">平衡移动方向</th>
+<th style="text-align: left;">最可靠判断方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">增加反应物浓度</td>
+<td style="text-align: center;">$Q \downarrow$</td>
+<td style="text-align: center;">不变</td>
+<td style="text-align: center;">正向</td>
+<td style="text-align: left;">比较 $Q$ 与 $K$</td>
+</tr>
+<tr>
+<td style="text-align: center;">增加生成物浓度</td>
+<td style="text-align: center;">$Q \uparrow$</td>
+<td style="text-align: center;">不变</td>
+<td style="text-align: center;">逆向</td>
+<td style="text-align: left;">比较 $Q$ 与 $K$</td>
+</tr>
+<tr>
+<td style="text-align: center;">压缩体积（$\Delta n_g &lt; 0$）</td>
+<td style="text-align: center;">$Q \downarrow$</td>
+<td style="text-align: center;">不变</td>
+<td style="text-align: center;">正向</td>
+<td style="text-align: left;">比较 $Q$ 与 $K$</td>
+</tr>
+<tr>
+<td style="text-align: center;">压缩体积（$\Delta n_g &gt; 0$）</td>
+<td style="text-align: center;">$Q \uparrow$</td>
+<td style="text-align: center;">不变</td>
+<td style="text-align: center;">逆向</td>
+<td style="text-align: left;">比较 $Q$ 与 $K$</td>
+</tr>
+<tr>
+<td style="text-align: center;">压缩体积（$\Delta n_g = 0$）</td>
+<td style="text-align: center;">$Q$ 不变</td>
+<td style="text-align: center;">不变</td>
+<td style="text-align: center;">不移动</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">升温（吸热反应）</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">$K \uparrow$</td>
+<td style="text-align: center;">正向</td>
+<td style="text-align: left;">范特霍夫方程</td>
+</tr>
+<tr>
+<td style="text-align: center;">升温（放热反应）</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">$K \downarrow$</td>
+<td style="text-align: center;">逆向</td>
+<td style="text-align: left;">范特霍夫方程</td>
+</tr>
+<tr>
+<td style="text-align: center;">定容加惰性气体</td>
+<td style="text-align: center;">无</td>
+<td style="text-align: center;">不变</td>
+<td style="text-align: center;">不移动</td>
+<td style="text-align: left;">分压不变</td>
+</tr>
+<tr>
+<td style="text-align: center;">定压加惰性气体（$\Delta n_g &lt; 0$）</td>
+<td style="text-align: center;">$Q \uparrow$</td>
+<td style="text-align: center;">不变</td>
+<td style="text-align: center;">逆向</td>
+<td style="text-align: left;">等效于稀释</td>
+</tr>
+<tr>
+<td style="text-align: center;">定压加惰性气体（$\Delta n_g &gt; 0$）</td>
+<td style="text-align: center;">$Q \downarrow$</td>
+<td style="text-align: center;">不变</td>
+<td style="text-align: center;">正向</td>
+<td style="text-align: left;">等效于稀释</td>
+</tr>
+<tr>
+<td style="text-align: center;">加催化剂</td>
+<td style="text-align: center;">正逆速率同增</td>
+<td style="text-align: center;">不变</td>
+<td style="text-align: center;">不移动</td>
+<td style="text-align: left;">$K$ 不变</td>
+</tr>
+</tbody>
+</table>
+<h3 id="182">1.8.2 标准解题步骤</h3>
+<p><strong>步骤 1：写出配平方程式</strong>，确定 $\Delta n_g$ 和 $\Delta_r H_m$ 的符号。</p>
+<p><strong>步骤 2：判断扰动类型</strong>：</p>
+<ul>
+<li>浓度/压强变化（恒温）$\rightarrow$ 改变 $Q$</li>
+<li>温度变化 $\rightarrow$ 改变 $K$</li>
+</ul>
+<p><strong>步骤 3：建立计算</strong>：</p>
+<ul>
+<li>恒温扰动：计算新的 $Q$，比较 $Q$ 与 $K$</li>
+<li>温度扰动：用范特霍夫方程计算新 $K$，再比较 $Q$ 与新 $K$</li>
+</ul>
+<p><strong>步骤 4：确定移动方向</strong>：</p>
+<ul>
+<li>$Q &lt; K$：正向移动</li>
+<li>$Q &gt; K$：逆向移动</li>
+</ul>
+<p><strong>步骤 5：定性验证</strong>：用勒沙特列原理的定性描述验证结果是否合理。</p>
+<h3 id="183">1.8.3 典型计算题型</h3>
+<p><strong>题型 1：Br₂/H₂O/H₂SO₄ 体系分析</strong></p>
+<p><strong>题目</strong>：溴在水中存在如下歧化平衡：
+$$\ce{Br2(aq) + H2O(l) &lt;=&gt; H+(aq) + Br-(aq) + HBrO(aq)} \quad K_c = 5.0 \times 10^{-9}\ (25°C)$$
+已知饱和溴水的浓度约为 $0.21\ \text{mol/L}$。计算：</p>
+<p>(1) 纯溴水中 $[\ce{H+}]$ 和 $[\ce{Br-}]$ 的近似浓度。</p>
+<p>(2) 若向 1.0 L 溴水中加入 $0.010\ \text{mol}$ 的 H₂SO₄（假设完全解离，体积变化忽略），平衡后 $[\ce{Br2}]$ 是多少？相比于纯溴水增加了多少？</p>
+<p>(3) 从工业角度分析，为什么溴的提取过程中常用酸化法提高 Br₂ 的蒸出效率？</p>
+<p><strong>解法提示</strong>：</p>
+<ul>
+<li>(1) 设平衡时 $[\ce{H+}] = x$，则 $[\ce{Br-}] = x$，$[\ce{HBrO}] = x$，$[\ce{Br2}] \approx 0.21$</li>
+<li>(2) 初始 $[\ce{H+}] = 0.020\ \text{M}$（来自 H₂SO₄），设平衡逆向移动使 $[\ce{Br2}]$ 增加 $y$</li>
+<li>利用 $K_c$ 表达式求解</li>
+</ul>
+<p><strong>解答要点</strong>：</p>
+<ul>
+<li>(1) $K_c = \frac{x^3}{0.21} = 5.0 \times 10^{-9}$，解得 $x \approx 1.1 \times 10^{-3}\ \text{M}$</li>
+<li>(2) 加入酸后，设 $[\ce{Br2}] = 0.21 + y$，$[\ce{H+}] \approx 0.020$，$[\ce{Br-}] = [\ce{HBrO}] = x'$</li>
+<li>$K_c = \frac{0.020 \cdot x'^2}{0.21+y} = 5.0 \times 10^{-9}$</li>
+<li>近似 $x' \ll 0.020$，解得 $y \approx 0.083\ \text{M}$，$[\ce{Br2}]$ 增加约 40%</li>
+<li>(3) 酸化使平衡逆向移动，提高游离 Br₂ 浓度，有利于 Br₂ 的挥发和蒸出</li>
+</ul>
+<hr />
+<p><strong>题型 2：恒温下计算新平衡点</strong></p>
+<p>已知某温度下 $K_c = 4.0$，反应 $\ce{A + B &lt;=&gt; C + D}$。初始平衡时各物质浓度均为 $1.0\ \text{M}$。若向体系中加入 $0.5\ \text{M}$ 的 A，求新平衡时各物质浓度。</p>
+<p><strong>解法</strong>：</p>
+<ol>
+<li>先确定初始平衡（题目已给出）</li>
+<li>计算加入 A 后的瞬时 $Q$</li>
+<li>设平衡移动量，建立方程</li>
+<li>解方程求新平衡</li>
+</ol>
+<p><strong>题型 2：温度对平衡常数的影响</strong></p>
+<p>已知某反应在 $T_1 = 298\ \text{K}$ 时 $K_1 = 10$，$\Delta_r H_m^\circ = -50\ \text{kJ/mol}$。求 $T_2 = 350\ \text{K}$ 时的 $K_2$。</p>
+<p><strong>解法</strong>：
+$$
+\ln\frac{K_2}{K_1} = \frac{\Delta_r H_m^\circ}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)
+$$
+代入数值计算即可。</p>
+<p><strong>题型 3：平衡转化率计算</strong></p>
+<p>对于反应 $\ce{N2O4(g) &lt;=&gt; 2NO2(g)}$，$K_p = 0.148$（298 K）。求在 1 atm 总压下，$\ce{N2O4}$ 的解离度 $\alpha$。</p>
+<p><strong>解法</strong>：</p>
+<ol>
+<li>设初始 $n_{\ce{N2O4}} = 1\ \text{mol}$</li>
+<li>平衡时：$n_{\ce{N2O4}} = 1-\alpha$，$n_{\ce{NO2}} = 2\alpha$</li>
+<li>总摩尔数：$n_\text{总} = 1 + \alpha$</li>
+<li>各组分分压：$p_{\ce{N2O4}} = \frac{1-\alpha}{1+\alpha}P$，$p_{\ce{NO2}} = \frac{2\alpha}{1+\alpha}P$</li>
+<li>
+<p>代入 $K_p$ 表达式：
+$$
+K_p = \frac{(p_{\ce{NO2}})^2}{p_{\ce{N2O4}}} = \frac{4\alpha^2}{(1-\alpha)(1+\alpha)}P = \frac{4\alpha^2}{1-\alpha^2}P
+$$</p>
+</li>
+<li>
+<p>解方程求 $\alpha$</p>
+</li>
+</ol>
+<hr />
+<h2 id="19">1.9 本章核心公式汇总</h2>
+<h3 id="_19">基本定义</h3>
+<p><strong>反应商</strong>：
+$$
+Q = \prod_i a_i^{\nu_i} = \frac{\prod_{\text{生成物}} a_i^{\nu_i}}{\prod_{\text{反应物}} a_j^{|\nu_j|}}
+$$
+<strong>平衡常数</strong>：
+$$
+K = Q_\text{eq} = \exp\left(-\frac{\Delta_r G_m^\circ}{RT}\right)
+$$</p>
+<h3 id="_20">自由能关系</h3>
+<p><strong>反应自由能</strong>：
+$$
+\Delta_r G_m = \Delta_r G_m^\circ + RT\ln Q = RT\ln\left(\frac{Q}{K}\right)
+$$
+<strong>标准自由能与平衡常数</strong>：
+$$
+\Delta_r G_m^\circ = -RT\ln K = \Delta_r H_m^\circ - T\Delta_r S_m^\circ
+$$</p>
+<h3 id="_21">温度效应</h3>
+<p><strong>范特霍夫方程</strong>：
+$$
+\frac{d\ln K}{dT} = \frac{\Delta_r H_m^\circ}{RT^2}
+$$
+<strong>积分形式</strong>：
+$$
+\ln\frac{K_2}{K_1} = \frac{\Delta_r H_m^\circ}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)
+$$</p>
+<h3 id="_22">压强效应（气相反应）</h3>
+<p>$$
+Q_p = Q_x \cdot \left(\frac{P}{p^\circ}\right)^{\Delta n_g}
+$$</p>
+<hr />
+<h2 id="110">1.10 本章总结</h2>
+<p><strong>勒沙特列原理</strong>揭示了化学平衡对外界扰动的响应规律：</p>
+<ol>
+<li>
+<p><strong>热力学本质</strong>：平衡态对应自由能最小点；扰动改变自由能曲面，体系沿自由能降低的方向演化至新的平衡点。</p>
+</li>
+<li>
+<p><strong>判据工具</strong>：
+   - 恒温扰动（浓度、压强）：比较 $Q$ 与 $K$
+   - 温度扰动：用范特霍夫方程计算 $K(T)$ 的变化</p>
+</li>
+<li>
+<p><strong>各类扰动的效应</strong>：
+   - 浓度：$Q$ 改变，平衡向消耗所加物质的方向移动
+   - 压强：通过改变分压影响 $Q$，平衡向气体摩尔数少的方向移动（$\Delta n_g \neq 0$ 时）
+   - 温度：唯一改变 $K$ 的因素，升温使平衡向吸热方向移动
+   - 催化剂：同等加快正逆反应，不改变平衡位置</p>
+</li>
+<li>
+<p><strong>焓与熵的角色</strong>：
+   - 共同决定给定温度下的 $K$ 值
+   - 温度效应主要由 $\Delta_r H_m^\circ$ 决定（范特霍夫方程）
+   - 恒温扰动分析通常无需单独考虑焓和熵</p>
+</li>
+</ol>
+<p><strong>一句话概括</strong>：</p>
+<blockquote>
+<p><strong>勒沙特列原理是 $Q$ 与 $K$ 的动态博弈——任何扰动使 $Q$ 偏离 $K$，体系就通过反应把 $Q$ 拉回 $K$；温度扰动则直接改变 $K$ 本身，体系再调整组成使 $Q$ 等于新的 $K$。</strong></p>
+</blockquote>
+<hr />
+<h1 id="_23">本章习题</h1>
+<h2 id="_24">基础习题</h2>
+<h3 id="11_1">1.1 概念理解题</h3>
+<p><strong>题目</strong>：判断下列说法正误，并简要说明理由。</p>
+<p>(1) 化学平衡时，正反应速率等于逆反应速率，且都等于零。</p>
+<p>(2) 对于放热反应，升高温度会使平衡常数 $K$ 增大。</p>
+<p>(3) 催化剂能同等程度地加快正、逆反应速率，因此不改变平衡位置，但能改变平衡常数。</p>
+<p>(4) 在恒容条件下，向气相平衡体系中加入惰性气体，总压增大，平衡向气体分子数减少的方向移动。</p>
+<p>(5) 纯固体和纯液体的活度都等于 1，因此增加它们的量一定会使平衡移动。</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) 错误。动态平衡时速率相等但不为零。</li>
+<li>(2) 错误。放热反应升温使 $K$ 减小。</li>
+<li>(3) 错误。催化剂不改变平衡常数。</li>
+<li>(4) 错误。恒容加惰性气体，各组分分压不变，平衡不移动。</li>
+<li>(5) 错误。纯固/液体活度恒为 1，其量（只要有剩余）不影响平衡。</li>
+</ul>
+</details>
+<hr />
+<h3 id="12-q-k">1.2 Q-K 判据应用</h3>
+<p><strong>题目</strong>：对于反应 $\ce{CO(g) + H2O(g) &lt;=&gt; CO2(g) + H2(g)}$，在 700°C 时 $K_c = 0.63$。某时刻测得各物质浓度为：$[\ce{CO}] = 0.50\ \text{M}$，$[\ce{H2O}] = 0.60\ \text{M}$，$[\ce{CO2}] = 0.30\ \text{M}$，$[\ce{H2}] = 0.40\ \text{M}$。</p>
+<p>(1) 计算此时的反应商 $Q_c$。</p>
+<p>(2) 判断反应将向哪个方向进行以达到平衡。</p>
+<p>(3) 随着反应进行，CO 的浓度会如何变化（增大还是减小）？</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) $Q_c = \frac{0.30 \times 0.40}{0.50 \times 0.60} = 0.40$</li>
+<li>(2) $Q_c = 0.40 &lt; K_c = 0.63$，反应<strong>正向</strong>进行</li>
+<li>(3) CO 浓度将<strong>减小</strong></li>
+</ul>
+</details>
+<hr />
+<h3 id="13">1.3 浓度变化的影响</h3>
+<p><strong>题目</strong>：对于已达平衡的反应：$\ce{Cr2O7^{2-}(aq) + H2O(l) &lt;=&gt; 2CrO4^{2-}(aq) + 2H+(aq)}$（橙色）（黄色）</p>
+<p>(1) 向溶液中加入少量 NaOH 固体，溶液颜色会如何变化？为什么？</p>
+<p>(2) 向溶液中加入少量稀硫酸，溶液颜色会如何变化？</p>
+<p>(3) 向溶液中加入大量水稀释，平衡向哪个方向移动？</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) 颜色变黄（OH⁻ 中和 H⁺，$[\ce{H+}]$ 减小，平衡正向移动，生成更多黄色的 $\ce{CrO4^{2-}}$）</li>
+<li>(2) 颜色变橙（$[\ce{H+}]$ 增大，平衡逆向移动）</li>
+<li>(3) 向正方向移动（气体摩尔数多的一侧，稀释相当于增大体积，对溶液反应类似）</li>
+</ul>
+</details>
+<hr />
+<h3 id="13b-br2h2oh2so4">1.3b Br₂/H₂O/H₂SO₄ 体系专题</h3>
+<p><strong>题目</strong>：溴在水中存在歧化平衡：
+$$\ce{Br2(aq) + H2O(l) &lt;=&gt; H+(aq) + Br-(aq) + HBrO(aq)}$$</p>
+<p>(1) 向溴水中滴加稀 H₂SO₄，溶液的黄色会如何变化？请用勒沙特列原理解释。</p>
+<p>(2) 向溴水中滴加 NaOH 溶液至过量，会有什么现象？写出反应的离子方程式。</p>
+<p>(3) 实验室用酸化法保存溴水，原理是什么？若溴水长期放置变质，主要成分是什么？</p>
+<p>(4) 工业上从海水中提取溴时，为什么要在酸化条件下通入氯气氧化 Br⁻？</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>
+<p>(1) <strong>黄色加深</strong>。加入 H₂SO₄ 使 $[\ce{H+}]$ 增大，$Q &gt; K$，平衡逆向移动，游离 Br₂ 浓度增加。</p>
+</li>
+<li>
+<p>(2) <strong>溶液褪色，变为无色</strong>。OH⁻ 中和 H⁺，$[\ce{H+}]$ 减小，$Q &lt; K$，平衡正向移动，Br₂ 不断被消耗。</p>
+</li>
+<li>离子方程式（冷稀碱）：$\ce{Br2 + 2OH^- -&gt; Br^- + BrO^- + H2O}$</li>
+<li>
+<p>离子方程式（热浓碱）：$\ce{3Br2 + 6OH^- -&gt; 5Br^- + BrO3^- + 3H2O}$</p>
+</li>
+<li>
+<p>(3) <strong>抑制 Br₂ 歧化</strong>。加酸使 $[\ce{H+}]$ 增大，平衡逆向移动，减少 Br₂ 消耗。长期放置变质后主要含 HBr 和 HBrO（或进一步氧化产物）。</p>
+</li>
+<li>
+<p>(4) 酸化条件可抑制生成的 Br₂ 再次歧化，提高 Br₂ 的收率和蒸出效率。</p>
+</li>
+</ul>
+</details>
+<hr />
+<h3 id="14_1">1.4 压强变化的影响</h3>
+<p><strong>题目</strong>：判断下列气相反应在压缩体积（增大压强）时的平衡移动方向：</p>
+<p>(1) $\ce{2NO(g) + O2(g) &lt;=&gt; 2NO2(g)}$</p>
+<p>(2) $\ce{C(s) + H2O(g) &lt;=&gt; CO(g) + H2(g)}$</p>
+<p>(3) $\ce{PCl5(g) &lt;=&gt; PCl3(g) + Cl2(g)}$</p>
+<p>(4) $\ce{N2(g) + O2(g) &lt;=&gt; 2NO(g)}$</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) 正向移动（$\Delta n_g = -1 &lt; 0$）</li>
+<li>(2) 逆向移动（$\Delta n_g = +1 &gt; 0$，平衡向气体摩尔数少的方向移动）</li>
+<li>(3) 逆向移动（$\Delta n_g = +1 &gt; 0$）</li>
+<li>(4) 不移动（$\Delta n_g = 0$）</li>
+</ul>
+</details>
+<hr />
+<h3 id="15_1">1.5 温度变化的影响</h3>
+<p><strong>题目</strong>：已知下列反应在 298 K 时的标准焓变：</p>
+<p>$\ce{N2(g) + 3H2(g) &lt;=&gt; 2NH3(g)}$ $\Delta_r H_m^\circ = -92.4\ \text{kJ/mol}$</p>
+<p>$\ce{N2O4(g) &lt;=&gt; 2NO2(g)}$ $\Delta_r H_m^\circ = +57.2\ \text{kJ/mol}$</p>
+<p>(1) 升高温度，上述两个反应的平衡常数 $K$ 分别如何变化？</p>
+<p>(2) 若将第一个反应的温度从 298 K 升至 400 K，预测 NH₃ 的平衡产量会如何变化？</p>
+<p>(3) 为什么实验室制备 NO₂ 时通常采用加热的方法？</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) 合成氨：$K$ 减小（放热反应）；N₂O₄ 解离：$K$ 增大（吸热反应）</li>
+<li>(2) NH₃ 产量下降（升温不利于放热反应）</li>
+<li>(3) N₂O₄ 解离是吸热反应，加热使平衡正向移动，有利于 NO₂ 生成</li>
+</ul>
+</details>
+<hr />
+<h3 id="16_1">1.6 综合判断题</h3>
+<p><strong>题目</strong>：对于反应 $\ce{2SO2(g) + O2(g) &lt;=&gt; 2SO3(g)}$ $\Delta_r H_m^\circ = -198\ \text{kJ/mol}$，判断下列操作对平衡的影响（移动方向/不移动）：</p>
+<p>| 操作 | 平衡移动方向 | 平衡常数 $K$ 是否改变 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">操作</th>
+<th style="text-align: center;">平衡移动方向</th>
+<th style="text-align: center;">平衡常数 $K$ 是否改变</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(1) 压缩体积</td>
+<td style="text-align: center;">？</td>
+<td style="text-align: center;">？</td>
+</tr>
+<tr>
+<td style="text-align: center;">(2) 升高温度</td>
+<td style="text-align: center;">？</td>
+<td style="text-align: center;">？</td>
+</tr>
+<tr>
+<td style="text-align: center;">(3) 加入催化剂</td>
+<td style="text-align: center;">？</td>
+<td style="text-align: center;">？</td>
+</tr>
+<tr>
+<td style="text-align: center;">(4) 恒容下加入 Ar</td>
+<td style="text-align: center;">？</td>
+<td style="text-align: center;">？</td>
+</tr>
+<tr>
+<td style="text-align: center;">(5) 移走 SO₃</td>
+<td style="text-align: center;">？</td>
+<td style="text-align: center;">？</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) 正向移动；$K$ 不变</li>
+<li>(2) 逆向移动；$K$ 改变（减小）</li>
+<li>(3) 不移动；$K$ 不变</li>
+<li>(4) 不移动；$K$ 不变</li>
+<li>(5) 正向移动；$K$ 不变</li>
+</ul>
+</details>
+<hr />
+<h3 id="17_1">1.7 简单计算题</h3>
+<p><strong>题目</strong>：对于反应 $\ce{H2(g) + I2(g) &lt;=&gt; 2HI(g)}$，在 700 K 时 $K_c = 54.0$。若将 1.0 mol H₂ 和 1.0 mol I₂ 放入 10.0 L 容器中，求：</p>
+<p>(1) 建立平衡时各物质的浓度。</p>
+<p>(2) H₂ 的平衡转化率是多少？</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>设平衡时 $[\ce{HI}] = 2x$，则 $[\ce{H2}] = [\ce{I2}] = 0.10 - x$</li>
+<li>$K_c = \frac{(2x)^2}{(0.10-x)^2} = 54.0$，解得 $x = 0.078\ \text{M}$</li>
+<li>(1) $[\ce{HI}] = 0.156\ \text{M}$，$[\ce{H2}] = [\ce{I2}] = 0.022\ \text{M}$</li>
+<li>(2) 转化率 = $\frac{0.078}{0.10} \times 100\% = 78\%$</li>
+</ul>
+</details>
+<hr />
+<h2 id="_25">挑战习题</h2>
+<h3 id="21">2.1 综合计算题</h3>
+<p><strong>题目</strong>：合成氨反应 $\ce{N2(g) + 3H2(g) &lt;=&gt; 2NH3(g)}$ 在 400°C 时 $K_p = 1.64 \times 10^{-4}$（压强单位为 bar）。</p>
+<p>(1) 若将 N₂ 和 H₂ 按 1:3 的摩尔比混合，在 400°C、总压 100 bar 下达到平衡，计算 NH₃ 的摩尔分数。</p>
+<p>(2) 若保持温度不变，将总压提高到 200 bar，重新计算 NH₃ 的摩尔分数。</p>
+<p>(3) 比较 (1) 和 (2) 的结果，说明压强对合成氨反应的影响。</p>
+<p><strong>提示</strong>：设初始 N₂ 为 1 mol，H₂ 为 3 mol，平衡时 N₂ 转化了 $\xi$ mol。</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) 设 N₂ 转化率为 $\alpha$，平衡时 $n_{\ce{N2}} = 1-\alpha$，$n_{\ce{H2}} = 3-3\alpha$，$n_{\ce{NH3}} = 2\alpha$，$n_\text{总} = 4-2\alpha$</li>
+<li>各组分分压：$p_{\ce{N2}} = \frac{1-\alpha}{4-2\alpha}P$，$p_{\ce{H2}} = \frac{3(1-\alpha)}{4-2\alpha}P$，$p_{\ce{NH3}} = \frac{2\alpha}{4-2\alpha}P$</li>
+<li>代入 $K_p$ 表达式，当 $P = 100\ \text{bar}$ 时，解得 $\alpha \approx 0.368$，$x_{\ce{NH3}} = \frac{2\alpha}{4-2\alpha} \approx 0.226$</li>
+<li>(2) 当 $P = 200\ \text{bar}$ 时，解得 $\alpha \approx 0.480$，$x_{\ce{NH3}} \approx 0.316$</li>
+<li>(3) 压强增大使 NH₃ 摩尔分数从 22.6% 提高到 31.6%，说明高压有利于合成氨</li>
+</ul>
+</details>
+<hr />
+<h3 id="22">2.2 范特霍夫方程应用</h3>
+<p><strong>题目</strong>：反应 $\ce{CO2(g) + H2(g) &lt;=&gt; CO(g) + H2O(g)}$ 在 298 K 时 $K_p = 1.00 \times 10^{-5}$，$\Delta_r H_m^\circ = +41.2\ \text{kJ/mol}$。</p>
+<p>(1) 计算该反应在 800 K 时的平衡常数 $K_p$。</p>
+<p>(2) 若将 1.0 mol CO₂ 和 1.0 mol H₂ 放入 10.0 L 容器中加热至 800 K，求平衡时 CO 的浓度。</p>
+<p>(3) 实际工业水煤气反应常在 800-1000°C 进行，结合平衡常数分析其原因。</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) $\ln\frac{K_{p,2}}{K_{p,1}} = \frac{\Delta_r H_m^\circ}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right) = \frac{41200}{8.314}\left(\frac{1}{298} - \frac{1}{800}\right) \approx 10.4$</li>
+<li>$K_{p,2} = 1.00 \times 10^{-5} \times e^{10.4} \approx 0.33$（$K_c = K_p$ 因为 $\Delta n_g = 0$）</li>
+<li>(2) 设平衡时 $[\ce{CO}] = x$，则 $K_c = \frac{x^2}{(0.10-x)^2} = 0.33$，解得 $x = 0.036\ \text{M}$</li>
+<li>(3) 298 K 时 $K$ 极小，几乎不反应；800 K 时 $K = 0.33$，有可观的转化率；高温有利于这个吸热反应</li>
+</ul>
+</details>
+<hr />
+<h3 id="23">2.3 多因素综合分析</h3>
+<p><strong>题目</strong>：接触法制硫酸的关键步骤是 SO₂ 的催化氧化：$\ce{2SO2(g) + O2(g) &lt;=&gt; 2SO3(g)}$，$\Delta_r H_m^\circ = -198\ \text{kJ/mol}$。</p>
+<p>工业上采用的条件为：温度 450-500°C，压强 1-2 atm，使用 V₂O₅ 催化剂，原料气中 SO₂ 与空气的比例约为 1:10（远大于化学计量比 2:1）。</p>
+<p>(1) 从热力学角度分析，为什么采用相对较低的温度（而非更低或更高）？</p>
+<p>(2) 为什么压强只采用 1-2 atm（常压或微加压），而非像合成氨那样采用高压？</p>
+<p>(3) 为什么原料气中 O₂ 要大大过量？这样做的利弊各是什么？</p>
+<p>(4) 若某工厂在 500°C、1 atm 下操作，达到平衡时 SO₂ 转化率为 92%。若保持其他条件不变，将压强提高到 10 atm，估算转化率会如何变化（定性分析即可）。</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) 低温有利于平衡（放热反应），但温度太低反应速率太慢；450-500°C 是 V₂O₅ 催化剂活性最佳的温度范围，是热力学与动力学的折中</li>
+<li>(2) 该反应 $\Delta n_g = -1$，加压对平衡有利，但常压下转化率已经较高（约 90%以上）；高压设备成本高，且 SO₃ 会腐蚀设备，因此采用常压或微加压更经济</li>
+<li>(3) O₂ 过量可提高 SO₂ 的转化率（勒沙特列原理）；利：提高 SO₂ 利用率；弊：增加了气体处理量和能耗</li>
+<li>(4) 压强提高，平衡正向移动，SO₂ 转化率会进一步提高（可能达到 95%以上）</li>
+</ul>
+</details>
+<hr />
+<h3 id="24">2.4 创新思考题</h3>
+<p><strong>题目</strong>：考虑人体血液中的碳酸氢盐缓冲体系：</p>
+<p>$\ce{CO2(g) &lt;=&gt; CO2(aq)}$（溶解）</p>
+<p>$\ce{CO2(aq) + H2O(l) &lt;=&gt; H2CO3(aq)}$（水合，较慢）</p>
+<p>$\ce{H2CO3(aq) &lt;=&gt; H+(aq) + HCO3^-(aq)}$（快速解离，$K_{a1} \approx 4.3 \times 10^{-7}$）</p>
+<p>(1) 剧烈运动时，肌肉产生大量 CO₂ 进入血液，根据勒沙特列原理，血液 pH 会如何变化？</p>
+<p>(2) 过度换气（快速深呼吸）会导致血液中 CO₂ 浓度降低，pH 会如何变化？</p>
+<p>(3) 为什么人在高原（低气压）环境下呼吸会加快？这与勒沙特列原理有何关联？</p>
+<p>(4) 假设某患者血液 pH = 7.20（正常为 7.35-7.45），$[\ce{HCO3^-}] = 24\ \text{mM}$，估算其血液中溶解 CO₂ 的浓度。这是否提示代谢性酸中毒或呼吸性酸中毒？</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) CO₂ 增加使平衡正向移动，$[\ce{H+}]$ 增大，pH 下降（酸化）</li>
+<li>(2) CO₂ 减少，平衡逆向移动，$[\ce{H+}]$ 减小，pH 上升（碱中毒）</li>
+<li>(3) 高原氧分压低，$\ce{Hb + O2 &lt;=&gt; HbO2}$ 平衡逆向移动，氧饱和度下降；身体通过加快呼吸来吸入更多氧气，同时排出更多 CO₂</li>
+<li>(4) $K_{a1} = \frac{[\ce{H+}][\ce{HCO3^-}]}{[\ce{H2CO3}]} = \frac{10^{-7.20} \times 24 \times 10^{-3}}{[\ce{H2CO3}]} = 4.3 \times 10^{-7}$</li>
+<li>解得 $[\ce{H2CO3}] \approx 4.4\ \text{mM}$（正常约 1.2 mM）</li>
+<li>CO₂ 浓度显著升高，提示呼吸性酸中毒（CO₂ 排出障碍）</li>
+</ul>
+</details>
+<hr />
+<h3 id="25">2.5 相平衡与勒沙特列原理</h3>
+<p><strong>题目</strong>：水的相图中有三条两相平衡线：升华曲线、熔化曲线和汽化曲线。</p>
+<p>(1) 从克劳修斯-克拉珀龙方程和勒沙特列原理的角度，解释为什么水的熔化曲线斜率为负（冰的密度小于水）。</p>
+<p>(2) 滑冰时，冰刀与冰面接触处压强极大（可达数百 atm）。根据勒沙特列原理，这会产生什么效应？这对滑冰有何意义？</p>
+<p>(3) 若某高原湖泊海拔 4000 m，大气压约 60 kPa，估算该处水的沸点（已知水的汽化热 $\Delta_{vap}H = 40.7\ \text{kJ/mol}$）。</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li>(1) 冰 $\rightarrow$ 水：$\Delta V &lt; 0$（体积减小），$\Delta H &gt; 0$（吸热）</li>
+<li>克劳修斯-克拉珀龙方程：$\frac{dP}{dT} = \frac{\Delta H}{T\Delta V} &lt; 0$（因为 $\Delta V &lt; 0$）</li>
+<li>勒沙特列角度：加压有利于体积减小的方向，即促进冰融化，因此熔点随压强增大而降低</li>
+<li>(2) 高压使冰的熔点降低，接触处产生薄层液态水，起到润滑作用</li>
+<li>(3) $\ln\frac{P_2}{P_1} = -\frac{\Delta_{vap}H}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$</li>
+<li>$\ln\frac{60}{101.3} = -\frac{40700}{8.314}\left(\frac{1}{T_2} - \frac{1}{373.15}\right)$</li>
+<li>解得 $T_2 \approx 359\ \text{K} = 86°C$（实际约 85-87°C）</li>
+</ul>
+</details>
+            </article>
+            
+            <nav class="page-nav"></nav>
+        </main>
+    </div>
+</body>
+</html>
