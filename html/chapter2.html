@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 2 核外电子的轨道分布：s、p、d、f</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <ul class="nav-list"><li class="active"><a href="chapter2.html">Chapter 2 核外电子的轨道分布：s、p、d、f</a></li><li class=""><a href="chemistry_LeChatelier.html">第 1 章　勒沙特列原理：平衡如何响应扰动</a></li></ul>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-2-spdf">Chapter 2 核外电子的轨道分布：s、p、d、f</h1>
+<h2 id="_1">开篇：本章学什么、学到什么</h2>
+<p>本章聚焦“核外电子到底分布在哪里、为什么会出现 s/p/d/f 这些轨道”。你将建立从<strong>量子数 → 壳层/亚层/轨道 → 轨道形状与节点 → 能级顺序与电子排布规则</strong>的一条清晰主线。学完后，你应能：</p>
+<ul>
+<li>解释“轨道（orbital）不是电子绕核的固定轨迹”</li>
+<li>用量子数 $n,l,m_l,m_s$ 描述电子状态，并把 $l$ 对应到 s/p/d/f</li>
+<li>说清每个亚层的<strong>轨道数</strong>、<strong>容纳电子数</strong>、<strong>节点（node）规律</strong></li>
+<li>根据填充规则写出常见元素的基态电子排布，并理解 4s/3d 等“看似反直觉”的能级先后</li>
+</ul>
+<hr />
+<h2 id="21">2.1 轨道不是“轨迹”：从经典想象到量子图像</h2>
+<p>在经典行星模型里，人们容易把电子想成绕核旋转的小球，沿着一条明确的圆或椭圆<strong>轨道（orbit）</strong>运动。但量子力学告诉我们：  </p>
+<blockquote>
+<p>我们通常不能同时精确知道电子的位置和动量（不确定性思想），因此电子更像“弥散的云”，其分布由<strong>波函数 $\psi$</strong> 决定。</p>
+</blockquote>
+<p>在化学里说的“原子轨道（orbital）”，更接近：</p>
+<ul>
+<li><strong>电子出现概率的空间分布</strong>（严格地说，与 $|\psi|^2$ 成正比）</li>
+<li>以及与能量、角动量等量子性质相关的一组“允许状态”</li>
+</ul>
+<p>可以用一个直观对比来记：</p>
+<div class="codehilite"><pre><span></span><code>orbit（经典轨道）   : 一条线（路径明确）
+orbital（原子轨道） : 一团云（概率分布）
+</code></pre></div>
+
+<p><strong>小问答（随堂）</strong><br />
+电子在 2p 轨道里，是不是“绕核画出一个哑铃形的轨迹”？</p>
+<details>
+<summary>答案（折叠）</summary>
+<p>不是。“哑铃形”是 $|\psi|^2$ 的空间分布（概率云的形状），不是电子真实运动的轨迹。电子的测量位置是概率性的，多次测量叠加才呈现出哑铃状分布。</p>
+</details>
+<hr />
+<h2 id="22-s-p-d-f">2.2 四个量子数：从“壳层”到“s p d f”的根源</h2>
+<p>电子在原子中的状态可由四个量子数描述：</p>
+<ol>
+<li>
+<p><strong>主量子数 $n$</strong>：决定能级“层级”（也常称壳层）
+   - $n = 1,2,3,\dots$
+   - $n$ 越大，电子云平均离核越远，能量通常越高（多电子原子中还要看屏蔽/穿透）</p>
+</li>
+<li>
+<p><strong>角量子数 $l$</strong>：决定亚层类型（这就是 s/p/d/f 的来源）
+   - $l = 0,1,2,\dots,n-1$
+   - 对应关系：</p>
+<ul>
+<li>$l=0 \Rightarrow$ <strong>s</strong></li>
+<li>$l=1 \Rightarrow$ <strong>p</strong></li>
+<li>$l=2 \Rightarrow$ <strong>d</strong></li>
+<li>$l=3 \Rightarrow$ <strong>f</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>磁量子数 $m_l$</strong>：决定轨道在空间的取向（更准确地说是角动量在某轴的分量取值）
+   - $m_l = -l, -l+1, \dots, 0, \dots, l-1, l$
+   - 因而一个给定的 $l$ 有 <strong>$2l+1$</strong> 个不同的 $m_l$ 值<br />
+     ⇒ 这就是“一个亚层有多少个轨道”的来源</p>
+</li>
+<li>
+<p><strong>自旋量子数 $m_s$</strong>：电子自旋方向
+   - $m_s = +\frac12$ 或 $-\frac12$
+   - <strong>一个轨道最多容纳 2 个电子</strong>，且自旋必须相反（泡利不相容原理）</p>
+</li>
+</ol>
+<h3 id="221">2.2.1 由量子数推导“一个亚层能装多少电子”</h3>
+<ul>
+<li>
+<p>一个亚层（给定 $n,l$）的轨道数：<br />
+  $$
+#\text{orbitals} = 2l+1
+$$</p>
+</li>
+<li>
+<p>每个轨道最多 2 个电子（自旋相反），所以亚层最多容纳：<br />
+  $$
+#e^- = 2(2l+1)
+$$
+把它具体化：</p>
+</li>
+</ul>
+<p>| 亚层 | $l$ | 轨道数 $2l+1$ | 最多电子数 $2(2l+1)$ |</p>
+<table>
+<thead>
+<tr>
+<th>亚层</th>
+<th style="text-align: right;">$l$</th>
+<th style="text-align: right;">轨道数 $2l+1$</th>
+<th style="text-align: right;">最多电子数 $2(2l+1)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>p</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>d</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>f</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table>
+<p><strong>随堂练习（插入）</strong><br />
+为什么 p 亚层是 3 个轨道而不是 6 个？</p>
+<details>
+<summary>答案（折叠）</summary>
+<p>p 亚层的 $l=1$，所以 $m_l=-1,0,+1$，一共 3 个不同取值，对应 3 个轨道。<br />
+“6”来自每个轨道还能装 2 个自旋相反的电子，因此总电子容量是 $3\times2=6$。</p>
+</details>
+<hr />
+<h2 id="23">2.3 壳层、亚层、轨道：层级结构一张图看清</h2>
+<p>在化学语境里，我们常用三层结构描述核外电子：</p>
+<ul>
+<li><strong>壳层（shell）</strong>：由 $n$ 决定，如 1、2、3、4 层…</li>
+<li><strong>亚层（subshell）</strong>：由 $n,l$ 决定，如 2s、2p、3d…</li>
+<li><strong>轨道（orbital）</strong>：由 $n,l,m_l$ 决定，如某个具体的 2p 轨道（$m_l=-1$ 之类）</li>
+</ul>
+<p>一个直观的“抽屉模型”（仅用于记忆结构，不代表真实空间）：</p>
+<div class="codehilite"><pre><span></span><code>壳层 n=3
+├── 3s  (l=0)  : 1 个轨道  → 最多 2 e-
+├── 3p  (l=1)  : 3 个轨道  → 最多 6 e-
+└── 3d  (l=2)  : 5 个轨道  → 最多 10 e-
+</code></pre></div>
+
+<hr />
+<h2 id="24-spdf">2.4 s、p、d、f 轨道的“形状”与“分布”：你看到的是概率云</h2>
+<p>轨道形状常被画成球形、哑铃形、四叶草等。重要提醒：<br />
+这些形状来源于波函数的角部分（球谐函数）与径向部分共同决定的 $|\psi|^2$ 分布。</p>
+<h3 id="241-s">2.4.1 s 轨道：球对称，穿透性强</h3>
+<ul>
+<li><strong>角向分布</strong>：完全球对称（各方向等概率）</li>
+<li><strong>形状记忆</strong>：像“球云”</li>
+<li><strong>重要性质</strong>：s 轨道在靠近原子核处概率往往更显著（尤其相对同 n 的 p/d/f），常说 <strong>穿透性（penetration）更强</strong><br />
+  ⇒ 在多电子原子里，s 常更“低能”（更稳定）</li>
+</ul>
+<p>ASCII 示意（球对称，不代表大小）：</p>
+<div class="codehilite"><pre><span></span><code>.-&#39;&#39;&#39;&#39;-.
+.&#39;        &#39;.
+|    s云     |
+&#39;.        .&#39;
+&#39;-.__.-&#39;
+</code></pre></div>
+
+<h3 id="242-p">2.4.2 p 轨道：两个叶瓣 + 中间节点面</h3>
+<ul>
+<li>$l=1$，有 3 个轨道（对应 3 个 $m_l$）：常记为 $p_x,p_y,p_z$（这是与坐标轴有关的组合表达）</li>
+<li><strong>形状记忆</strong>：哑铃（两个叶瓣）</li>
+<li><strong>节点</strong>：有 1 个角节点（一般可理解为穿过核的一个“节点面”）</li>
+</ul>
+<p>ASCII 示意（二维截面）：</p>
+<div class="codehilite"><pre><span></span><code>( ) | ( )
+|
+节点面（穿过核）
+</code></pre></div>
+
+<p><strong>插入问答</strong><br />
+p 轨道的“两个叶瓣”里，一个是正、一个是负，这个正负是什么意思？是电荷正负吗？</p>
+<details>
+<summary>答案（折叠）</summary>
+<p>不是电荷正负，而是波函数 $\psi$ 的相位（符号）。<br />
+真正的概率密度与 $|\psi|^2$ 有关，永远非负。相位在成键（轨道叠加）时非常关键：同相叠加增强成键，异相叠加产生反键或节点。</p>
+</details>
+<h3 id="243-d-5">2.4.3 d 轨道：5 个取向，更复杂的节点结构</h3>
+<ul>
+<li>$l=2$，轨道数 $2l+1=5$，最多容纳 10 个电子</li>
+<li>常见“形状记忆”：</li>
+<li>四叶草型（如 $d_{xy}$, $d_{xz}$, $d_{yz}$, $d_{x^2-y^2}$）</li>
+<li>“哑铃+甜甜圈”（如 $d_{z^2}$）</li>
+</ul>
+<p>ASCII 示意（四叶草风格的二维截面记忆）：</p>
+<div class="codehilite"><pre><span></span><code>( )   ( )
+\ /
+/ 
+( )   ( )
+</code></pre></div>
+
+<h3 id="244-f-7">2.4.4 f 轨道：7 个取向，形状更“繁复”</h3>
+<ul>
+<li>$l=3$，轨道数 7，最多容纳 14 个电子</li>
+<li>化学直觉里常把 f 与镧系/锕系元素的性质联系起来  </li>
+<li>形状不必死记细节，但要记住<strong>轨道数与容量</strong>、以及能级填充时出现的位置（4f、5f）</li>
+</ul>
+<hr />
+<h2 id="25-nodes">2.5 节点（nodes）：轨道里“概率为零”的地方如何数？</h2>
+<p>节点是理解轨道分布的核心之一：  </p>
+<ul>
+<li>节点处 $\psi=0$，因此 $|\psi|^2=0$（测不到电子）</li>
+<li>节点越多，波函数振荡越多，通常对应更高能量（同类条件下）</li>
+</ul>
+<h3 id="251">2.5.1 三类节点计数公式（非常常用）</h3>
+<p>对氢样原子（或作为近似直觉）：</p>
+<ul>
+<li>
+<p><strong>角节点数</strong>（angular nodes）：
+  $$
+N_{\text{angular}} = l
+$$</p>
+</li>
+<li>
+<p><strong>径向节点数</strong>（radial nodes）：
+  $$
+N_{\text{radial}} = n-l-1
+$$</p>
+</li>
+<li>
+<p><strong>总节点数</strong>：
+  $$
+N_{\text{total}} = n-1
+$$
+<strong>随堂练习（插入）</strong><br />
+3p 轨道有多少个角节点？多少个径向节点？</p>
+</li>
+</ul>
+<details>
+<summary>答案（折叠）</summary>
+<p>3p：$n=3, l=1$<br />
+角节点：$l=1$ 个<br />
+径向节点：$n-l-1 = 3-1-1=1$ 个<br />
+总节点：$n-1=2$ 个（也可验证：1+1=2）。</p>
+</details>
+<hr />
+<h2 id="26-4s-3d">2.6 为什么会出现 4s 先于 3d：多电子原子的“能量排序”关键</h2>
+<p>在氢原子（严格的单电子体系）里，能量只与 $n$ 有关：同一 $n$ 的 s/p/d/f <strong>能量简并</strong>。<br />
+但在多电子原子里，电子之间的排斥与<strong>屏蔽效应（screening）</strong>打破简并，使能量与 $n$ 和 $l$ 都有关。</p>
+<p>一个非常重要的直觉链条：</p>
+<ul>
+<li>s 轨道更“穿透”到核附近<br />
+→ 感受到更大的有效核电荷（被内层屏蔽较少）<br />
+→ 能量更低、更稳定<br />
+→ 在某些情况下会出现 <strong>4s 低于 3d</strong> 的能级排序</li>
+</ul>
+<h3 id="261-madelung-nl">2.6.1 Madelung 规则（$n+l$ 规则）：能级顺序的系统性规律</h3>
+<h4 id="_2">规则的历史与提出</h4>
+<p><strong>Madelung 规则</strong>（也称 Klechkowski 规则）是描述多电子原子中电子填充顺序的经验规律，由德国物理学家 Erwin Madelung 在 1936 年系统总结。虽然它是<strong>经验性</strong>的，但基于量子力学中电子穿透效应和屏蔽效应的物理图像。</p>
+<h4 id="_3">规则内容</h4>
+<p>填充顺序由两个判据决定：</p>
+<p><strong>第一判据</strong>：优先填充 <strong>$n+l$ 值较小</strong>的亚层</p>
+<p><strong>第二判据</strong>：若 $n+l$ 相同，优先填充 <strong>$n$ 较小</strong>的亚层</p>
+<h4 id="nl">$n+l$ 值计算与能级分组</h4>
+<p>| 亚层 | $n$ | $l$ | $n+l$ | 填充顺序 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">亚层</th>
+<th style="text-align: center;">$n$</th>
+<th style="text-align: center;">$l$</th>
+<th style="text-align: center;">$n+l$</th>
+<th style="text-align: left;">填充顺序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1s</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;">第1组</td>
+</tr>
+<tr>
+<td style="text-align: center;">2s</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;">第2组</td>
+</tr>
+<tr>
+<td style="text-align: center;">2p</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;">第3组</td>
+</tr>
+<tr>
+<td style="text-align: center;">3s</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;">第3组</td>
+</tr>
+<tr>
+<td style="text-align: center;">3p</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;">第4组</td>
+</tr>
+<tr>
+<td style="text-align: center;">4s</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;">第4组</td>
+</tr>
+<tr>
+<td style="text-align: center;">3d</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: left;">第5组</td>
+</tr>
+<tr>
+<td style="text-align: center;">4p</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: left;">第5组</td>
+</tr>
+<tr>
+<td style="text-align: center;">5s</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: left;">第5组</td>
+</tr>
+<tr>
+<td style="text-align: center;">4d</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: left;">第6组</td>
+</tr>
+<tr>
+<td style="text-align: center;">5p</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: left;">第6组</td>
+</tr>
+<tr>
+<td style="text-align: center;">6s</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: left;">第6组</td>
+</tr>
+<tr>
+<td style="text-align: center;">4f</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: left;">第7组</td>
+</tr>
+<tr>
+<td style="text-align: center;">5d</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: left;">第7组</td>
+</tr>
+<tr>
+<td style="text-align: center;">6p</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: left;">第7组</td>
+</tr>
+<tr>
+<td style="text-align: center;">7s</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: left;">第7组</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键观察</strong>：</p>
+<ul>
+<li><strong>$n+l$ 相同 = 能级相近</strong>：如 4s (4+0=4) 和 3p (3+1=4) 虽主量子数不同，但能量接近</li>
+<li><strong>$n+l$ 不同 = 能量差距大</strong>：如 3d ($n+l=5$) 高于 4s ($n+l=4$)</li>
+</ul>
+<h4 id="7p">完整的填充顺序图（至 7p）</h4>
+<div class="codehilite"><pre><span></span><code>能级顺序（由低到高）：
+
+1s
+2s → 2p
+3s → 3p
+4s → 3d → 4p
+5s → 4d → 5p
+6s → 4f → 5d → 6p
+7s → 5f → 6d → 7p
+</code></pre></div>
+
+<h4 id="nl_1">物理本质：为什么 $n+l$ 能预测能量顺序？</h4>
+<p><strong>穿透效应（Penetration）的解释</strong>：</p>
+<ul>
+<li><strong>s 电子</strong> ($l=0$)：无角节点，电子云直达核附近，穿透性强</li>
+<li>感受到更大的有效核电荷 $Z_{eff}$</li>
+<li>
+<p>能量显著降低</p>
+</li>
+<li>
+<p><strong>p 电子</strong> ($l=1$)：有1个角节点，穿透性弱于 s</p>
+</li>
+<li>被内层电子屏蔽更多</li>
+<li>
+<p>能量高于同 n 的 s</p>
+</li>
+<li>
+<p><strong>d 电子</strong> ($l=2$)：有2个角节点，穿透性更弱</p>
+</li>
+<li>屏蔽效应更强</li>
+<li>
+<p>能量进一步升高</p>
+</li>
+<li>
+<p><strong>f 电子</strong> ($l=3$)：有3个角节点，穿透性最弱</p>
+</li>
+<li>几乎被完全屏蔽</li>
+<li>能量最高</li>
+</ul>
+<p><strong>$n+l$ 的物理意义</strong>：</p>
+<ul>
+<li>$n$ 决定电子云的<strong>平均距离</strong>（越大越远）</li>
+<li>$l$ 决定<strong>穿透能力</strong>（越小穿透越强）</li>
+<li><strong>$n+l$ 综合了这两个因素</strong>：</li>
+<li>$n+l$ 小 → 要么离核近，要么穿透强 → 能量低</li>
+<li>$n+l$ 大 → 离核远且穿透弱 → 能量高</li>
+</ul>
+<h4 id="_4">常见例外与特殊情况</h4>
+<ol>
+<li><strong>过渡金属的例外</strong></li>
+</ol>
+<p>| 元素 | 预期排布 | 实际排布 | 原因 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">元素</th>
+<th style="text-align: center;">预期排布</th>
+<th style="text-align: center;">实际排布</th>
+<th style="text-align: left;">原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Cr (Z=24)</td>
+<td style="text-align: center;">[Ar]4s² 3d⁴</td>
+<td style="text-align: center;">[Ar]4s¹ 3d⁵</td>
+<td style="text-align: left;">半充满稳定</td>
+</tr>
+<tr>
+<td style="text-align: center;">Cu (Z=29)</td>
+<td style="text-align: center;">[Ar]4s² 3d⁹</td>
+<td style="text-align: center;">[Ar]4s¹ 3d¹⁰</td>
+<td style="text-align: left;">全充满稳定</td>
+</tr>
+<tr>
+<td style="text-align: center;">Mo (Z=42)</td>
+<td style="text-align: center;">[Kr]5s² 4d⁴</td>
+<td style="text-align: center;">[Kr]5s¹ 4d⁵</td>
+<td style="text-align: left;">半充满稳定</td>
+</tr>
+<tr>
+<td style="text-align: center;">Ag (Z=47)</td>
+<td style="text-align: center;">[Kr]5s² 4d⁹</td>
+<td style="text-align: center;">[Kr]5s¹ 4d¹⁰</td>
+<td style="text-align: left;">全充满稳定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>半充满/全充满稳定性来源</strong>：</p>
+<ul>
+<li>交换能（exchange energy）：平行自旋电子间的量子力学稳定化作用</li>
+<li>电子-电子排斥最小化：均匀分布减少库仑排斥</li>
+</ul>
+<ol start="2">
+<li><strong>离子与中性原子的差异</strong>
+- Fe (Z=26): [Ar]4s² 3d⁶
+- Fe²⁺: [Ar]3d⁶（先失 4s）
+- Fe³⁺: [Ar]3d⁵（半充满稳定）</li>
+</ol>
+<blockquote>
+<p><strong>重要提醒</strong>：Madelung 规则是<strong>填充顺序</strong>的经验规律，不是严格的能量顺序。</p>
+<p><strong>✏️ 小练习 2.6a</strong>：Madelung 规则应用</p>
+<ol>
+<li>计算 5p、4d、6s 的 $n+l$ 值，按能量从低到高排序。</li>
+<li>为什么 4s ($n+l=4$) 先于 3d ($n+l=5$) 填充，但形成离子时却先失去 4s 电子？</li>
+</ol>
+<p><details markdown="1">
+<summary>答案</summary></p>
+<ol>
+<li>
+<p>5p: $5+1=6$；4d: $4+2=6$；6s: $6+0=6$。按 Madelung 第二规则：<strong>6s → 4d → 5p</strong></p>
+</li>
+<li>
+<p>填充时 4s 能量略低于 3d，但 4s 电子云更弥散（平均离核更远）。形成阳离子时，4s 电子受核束缚相对较弱，故先失去。</p>
+</li>
+</ol>
+</details>
+</blockquote>
+<h3 id="262">2.6.2 三大排布原则：构建原子大厦的基石</h3>
+<p>如果把原子看作一座大厦，Madelung 规则告诉了我们“楼层和房间的能量高低（造价）”，而<strong>泡利不相容原理</strong>、<strong>洪特规则</strong>和<strong>构造原理</strong>则是入住规则。</p>
+<h4 id="1-aufbau-principle">1. 构造原理（Aufbau Principle）：从地基盖起</h4>
+<p>"Aufbau" 是德语“搭建、建造”的意思。</p>
+<ul>
+<li><strong>核心思想</strong>：假设我们可以通过“逐个增加质子和电子”的方式构建元素周期表。</li>
+<li><strong>操作规则</strong>：电子总是优先占据<strong>当前最低能量</strong>的轨道，直到填满后再去更高能级。</li>
+<li><strong>配合工具</strong>：前文的 $n+l$ 规则就是构造原理执行时的“能量地图”。</li>
+</ul>
+<h4 id="2-pauli-exclusion-principle">2. 泡利不相容原理（Pauli Exclusion Principle）：绝对的排他性</h4>
+<p>由沃尔夫冈·泡利（Wolfgang Pauli）于 1925 年提出，这是量子力学最深刻的原理之一（适用于所有费米子）。</p>
+<ul>
+<li><strong>表述</strong>：在同一个原子中，<strong>没有两个电子可以拥有完全相同的一组四个量子数</strong> ($n, l, m_l, m_s$)。</li>
+<li><strong>推论</strong>：</li>
+<li>如果两个电子在同一个轨道里（$n, l, m_l$ 相同），那么它们的第四个量子数 $m_s$ 必须不同。</li>
+<li>因为 $m_s$ 只有 $+1/2$ 和 $-1/2$ 两个取值，所以<strong>一个轨道最多只能容纳 2 个电子</strong>，且它们必须是<strong>自旋相反</strong>（paired）的。</li>
+<li><strong>形象比喻</strong>：一个双人房间（轨道）里，两张床必须头脚倒着睡（自旋相反），且不能挤进第三个人。</li>
+</ul>
+<h4 id="3-hunds-rule">3. 洪特规则（Hunds Rule）：最大的自由度</h4>
+<p>由弗里德里希·洪特（Friedrich Hund）在 1927 年提出，主要解决<strong>简并轨道</strong>（能量相同的轨道，如 3 个 p 轨道、5 个 d 轨道）的填充问题。</p>
+<ul>
+<li><strong>表述</strong>：对于简并轨道，电子将<strong>尽可能分占不同的轨道</strong>，并且<strong>自旋方向相同</strong>（平行）。</li>
+<li><strong>物理原因</strong>：</li>
+<li><strong>库仑排斥</strong>：电子分占不同轨道，空间距离更远，排斥能更小。</li>
+<li><strong>交换能（Exchange Energy）</strong>：自旋平行的电子之间存在一种纯量子力学的“稳定化效应”，降低了总能量。</li>
+</ul>
+<p><strong>图解洪特规则（以 p 亚层为例）</strong>：</p>
+<p>假设我们要填入 2 个、3 个、4 个电子到 p 亚层：</p>
+<ul>
+<li><strong>p^2 (如 C)</strong>：</li>
+<li>正确：<code>[↑] [↑] [ ]</code> (分占，平行)</li>
+<li>错误：<code>[↑↓] [ ] [ ]</code> (过早配对，排斥大)</li>
+<li>
+<p>错误：<code>[↑] [↓] [ ]</code> (分占但自旋反向，无交换能优势)</p>
+</li>
+<li>
+<p><strong>p^3 (如 N)</strong>：</p>
+</li>
+<li>
+<p>正确：<code>[↑] [↑] [↑]</code> (半充满，特别稳定)</p>
+</li>
+<li>
+<p><strong>p^4 (如 O)</strong>：</p>
+</li>
+<li>不得不配对：<code>[↑↓] [↑] [↑]</code> (没办法，前三个占满了，第四个必须进房间配对)</li>
+</ul>
+<h4 id="_5">总结：三大原则的执行流程</h4>
+<ol>
+<li><strong>构造原理</strong>决定“先去哪个亚层”（找能量最低的）。</li>
+<li><strong>泡利原理</strong>决定“每个房间最多住几人”（最多 2 人）。</li>
+<li><strong>洪特规则</strong>决定“在这个套间（亚层）里怎么选房间”（先单人单间，再合住）。
+\n
+<strong>插入练习（概念辨析）</strong><br />
+“3d 有 10 个轨道，所以最多 20 个电子”这句话哪里错了？</li>
+</ol>
+<details>
+<summary>答案（折叠）</summary>
+<p>3d 的 $l=2$，轨道数是 $2l+1=5$，不是 10。<br />
+“10”是该亚层最多容纳的电子数：$5 \text{轨道} \times 2 \text{电子/轨道}=10$。</p>
+</details>
+<p>\n---\n\n## 2.7 电子排布示例：从写法到“箱图”再到化学意义</p>
+<h3 id="271">2.7.1 记号与写法</h3>
+<ul>
+<li>写法：$1s^2 2s^2 2p^6 \dots$</li>
+<li>上标是该亚层电子数</li>
+<li>总电子数应等于原子序数（中性原子）</li>
+</ul>
+<h3 id="272-oz8">2.7.2 示例：氧 O（Z=8）</h3>
+<p>按顺序填充：</p>
+<ul>
+<li>$1s^2$（2 个）</li>
+<li>$2s^2$（再 2 个，总 4）</li>
+<li>$2p^4$（再 4 个，总 8）</li>
+</ul>
+<p>所以：
+  $$
+\text{O: } 1s^2\,2s^2\,2p^4
+$$
+用洪特规则画 2p 箱图（3 个轨道装 4 个电子）：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">2</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="err">[↑↓]</span><span class="w"> </span><span class="err">[↑]</span><span class="w"> </span><span class="err">[↑]</span>
+</code></pre></div>
+
+<p><strong>插入问答</strong><br />
+为什么不是把 2p 先配满一个轨道（[↑↓] [ ] [ ]），再去别的？</p>
+<details>
+<summary>答案（折叠）</summary>
+<p>因为同一亚层的 3 个 p 轨道近似简并。洪特规则表明：先让电子分布在不同简并轨道且自旋平行，可减少电子-电子排斥并降低总能量（交换能的直观结果）。因此优先单占而非先配对。</p>
+</details>
+<hr />
+<h2 id="_6">本章小结：关键概念与常用公式</h2>
+<ul>
+<li><strong>轨道（orbital）是概率分布，不是固定轨迹（orbit）</strong></li>
+<li>四个量子数：</li>
+<li>$n=1,2,3,\dots$</li>
+<li>$l=0,1,\dots,n-1$，对应 s/p/d/f</li>
+<li>$m_l=-l,\dots,0,\dots,+l$</li>
+<li>$m_s=\pm \frac12$</li>
+<li>轨道数与容量：</li>
+<li>亚层轨道数：$\;2l+1$</li>
+<li>每轨道最多电子：2</li>
+<li>亚层最多电子：$\;2(2l+1)$</li>
+<li>节点计数：</li>
+<li>角节点：$\;l$</li>
+<li>径向节点：$\;n-l-1$</li>
+<li>总节点：$\;n-1$</li>
+<li>多电子原子能级排序直觉：</li>
+<li>穿透性：一般 s &gt; p &gt; d &gt; f</li>
+<li>屏蔽效应导致同一 $n$ 下能量不再简并</li>
+<li>常用填充顺序可用 $n+l$ 规则近似</li>
+<li>排布三原则：泡利不相容、洪特规则、构造原理</li>
+</ul>
+<hr />
+<h2 id="68">练习题（6–8题，含提示与折叠答案）</h2>
+<blockquote>
+<p>说明：基础题帮助你熟悉“量子数—轨道数—容量—节点—排布规则”；挑战题包含更综合与开放性思考。</p>
+</blockquote>
+<h3 id="4">基础题（4题）</h3>
+<p><strong>1）写出下列亚层的 $l$ 值、轨道数、最大电子数：3s、3p、3d。</strong><br />
+Hint：用 $2l+1$ 和 $2(2l+1)$。</p>
+<details>
+<summary>答案（折叠）</summary>
+<ul>
+<li>3s：$l=0$，轨道数 $2l+1=1$，最多电子 $2$  </li>
+<li>3p：$l=1$，轨道数 $3$，最多电子 $6$  </li>
+<li>3d：$l=2$，轨道数 $5$，最多电子 $10$</li>
+</ul>
+</details>
+<hr />
+<p><strong>2）某电子处于 $n=4$ 壳层。它可能处于哪些亚层？分别对应的 s/p/d/f 是什么？</strong><br />
+Hint：$l=0$ 到 $n-1$。</p>
+<details>
+<summary>答案（折叠）</summary>
+<p>$n=4$ 时，$l=0,1,2,3$。<br />
+对应：4s（$l=0$）、4p（$l=1$）、4d（$l=2$）、4f（$l=3$）。</p>
+</details>
+<hr />
+<p><strong>3）判断下列量子数组合是否可能存在（若不可能说明原因）：</strong><br />
+A. $n=2, l=2$<br />
+B. $n=3, l=1, m_l=2$<br />
+C. $n=4, l=3, m_l=-3, m_s=-\tfrac12$<br />
+Hint：$l \le n-1$，且 $-l \le m_l \le l$。</p>
+<details>
+<summary>答案（折叠）</summary>
+<p>A 不可能：$n=2$ 时 $l$ 只能是 0 或 1。<br />
+B 不可能：$l=1$ 时 $m_l$ 只能是 -1,0,+1。<br />
+C 可能：$n=4,l=3$ 合法，$m_l=-3$ 合法，$m_s=-\frac12$ 合法。</p>
+</details>
+<hr />
+<p><strong>4）分别求 2p、3s、4d 的角节点数与径向节点数。</strong><br />
+Hint：角节点 $=l$，径向节点 $=n-l-1$。</p>
+<details>
+<summary>答案（折叠）</summary>
+<ul>
+<li>
+<p>2p：$n=2,l=1$<br />
+  角节点 1；径向节点 $2-1-1=0$  </p>
+</li>
+<li>
+<p>3s：$n=3,l=0$<br />
+  角节点 0；径向节点 $3-0-1=2$  </p>
+</li>
+<li>
+<p>4d：$n=4,l=2$<br />
+  角节点 2；径向节点 $4-2-1=1$</p>
+</li>
+</ul>
+</details>
+<hr />
+<h3 id="4_1">挑战题（4题）</h3>
+<p><strong>5）为什么在多电子原子里，同一 $n$ 的轨道能量通常满足 $E(ns) &lt; E(np) &lt; E(nd) &lt; E(nf)$ 的趋势？请用“穿透性/屏蔽效应”的语言解释。</strong><br />
+Hint：谁更靠近核，谁感受到更大的有效核电荷。</p>
+<details>
+<summary>参考答案（折叠）</summary>
+<p>同一 $n$ 下，s 轨道的电子云更能“穿透”到靠近原子核的区域，受到内层电子的屏蔽更少，因此感受到更大的有效核电荷，能量更低、更稳定。<br />
+p 的穿透性弱于 s，d 弱于 p，f 更弱，因此有效核电荷更小、能量相对更高，形成 $ns &lt; np &lt; nd &lt; nf$ 的常见趋势。</p>
+</details>
+<hr />
+<p><strong>6）用箱图（只需画价层部分）表示：氮 N（Z=7）与氧 O（Z=8）的 2p 电子排布，并说明它们在“未成对电子数”上的差异。</strong><br />
+Hint：洪特规则；2p 有 3 个轨道。</p>
+<details>
+<summary>参考答案（折叠）</summary>
+<ul>
+<li>
+<p>N：$1s^2 2s^2 2p^3$<br />
+  2p 箱图：[↑] [↑] [↑] → 未成对电子 3 个  </p>
+</li>
+<li>
+<p>O：$1s^2 2s^2 2p^4$<br />
+  2p 箱图：[↑↓] [↑] [↑] → 未成对电子 2 个  </p>
+</li>
+</ul>
+<p>差异来自 2p 电子数不同：N 刚好半充满，先单占；O 开始出现配对。</p>
+</details>
+<hr />
+<p><strong>7）开放性：在写电子排布时，很多人背“4s 先于 3d”。但在形成阳离子（如 Fe²⁺）时，通常先失去 4s 的电子。请解释为什么“填充顺序”和“失电子顺序”可能不同。</strong><br />
+Hint：比较“中性原子填充时的相对能量”与“成离子后的相对能量/空间分布”。</p>
+<details>
+<summary>参考答案（折叠）</summary>
+<p>中性原子在逐步填充时，4s 往往比 3d 更低能（或更易被填充），因此先填 4s。<br />
+但当 3d 开始被占据、并且原子变成离子时，电子-电子排斥、屏蔽与轨道收缩会改变能量排序：3d 电子更“内侧”并更受核吸引，而 4s 更外层、束缚相对更弱，因此更容易先失去。<br />
+所以“填充顺序”是中性原子构造过程的经验规律；“失电子顺序”取决于成离子后轨道能量与束缚强弱的重新排列。</p>
+</details>
+<hr />
+<p><strong>8）开放性思考：如果把“轨道形状（s球、p哑铃、d四叶草）”看作概率云，那么化学键方向性（例如 sp³ 形成四面体方向）与你对轨道的理解有什么联系？</strong><br />
+Hint：考虑轨道叠加与电子云在空间的指向性。</p>
+<details>
+<summary>参考答案（折叠）</summary>
+<p>化学键的方向性与参与成键的电子云在空间的分布有关。p、d 等轨道具有明显的空间指向性，轨道叠加时如果“指向对方原子”的概率云重叠更大，成键更强、更稳定。<br />
+sp³ 等杂化可理解为把 s 与 p 的波函数线性组合，形成朝四面体方向伸展的等价轨道，从而解释甲烷等分子的键角与几何结构。这与“轨道是概率云、可叠加”的量子图像一致。</p>
+</details>
+<hr />
+<h2 id="gotchas">常见陷阱与错误（Gotchas）与“调试技巧”</h2>
+<p>1) <strong>把 orbital 当成 orbit（把概率云当成真实轨迹）</strong><br />
+- 典型误区：说“电子沿着 p 轨道的哑铃路径绕核转”。<br />
+- 调试技巧：遇到“轨迹”这类词，立刻改成“概率分布/电子云”，并提醒自己：图像是 $|\psi|^2$。</p>
+<p>2) <strong>把“轨道数”和“电子数容量”混为一谈</strong><br />
+- 典型误区：p 有 6 个轨道、d 有 10 个轨道。<br />
+- 调试技巧：先算轨道数 $2l+1$，再乘 2 得电子容量。</p>
+<p>3) <strong>忘记 $m_l$ 的取值范围</strong><br />
+- 典型误区：$l=1$ 却写 $m_l=2$。<br />
+- 调试技巧：写完 $m_l$ 立刻检查是否满足 $-l \le m_l \le l$。</p>
+<p>4) <strong>死背能级顺序但不会解释 4s/3d</strong><br />
+- 典型误区：机械背“4s 先 3d”，遇到离子就混乱。<br />
+- 调试技巧：把两句话分开记：<br />
+  - “中性原子填充常见顺序（经验）”<br />
+  - “成离子后能量可能重排，外层先失”</p>
+<p>5) <strong>忽视洪特规则导致箱图错误</strong><br />
+- 典型误区：2p⁴ 画成 $[↑↓][↑↓][ ]$。<br />
+- 调试技巧：同亚层多轨道时，先画三个空箱 → 先放平行单箭头 → 再配对。</p>
+<p>6) <strong>把节点数当成“轨道叶瓣数”乱记</strong><br />
+- 典型误区：看到四叶草就以为节点=4。<br />
+- 调试技巧：节点用公式：角节点 $=l$，径向节点 $=n-l-1$，总节点 $=n-1$。形状只是帮助想象，不是计数依据。</p>
+<p>7) <strong>把“$p_x,p_y,p_z$”理解成固定三根“轴上的轨道”</strong><br />
+- 典型误区：认为三者是宇宙绝对方向。<br />
+- 调试技巧：认识到它们是常用的一组等价表象（基底选择）。在没有外场时三者能量等价，方向可随坐标系旋转。</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chemistry_LeChatelier.html" class="nav-link next">第 1 章　勒沙特列原理：平衡如何响应扰动 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
